@@ -18,7 +18,7 @@ static std::string codeFor(std::string_view session)
 TEST(Languages, list)
 {
     const std::vector<InstallerLanguage>& languages = installerLanguages();
-    ASSERT_EQ(languages.size(), 16u);
+    ASSERT_EQ(languages.size(), 19u);
     EXPECT_EQ(languages.front().code, "en_US");
     EXPECT_EQ(languages.front().locale, "en_US.UTF-8");
     EXPECT_EQ(languages.front().name, "English");
@@ -40,6 +40,9 @@ TEST(Languages, list)
     EXPECT_EQ(named("it_IT").name, "Italiano");
     EXPECT_EQ(named("pl_PL").name, "Polski");
     EXPECT_EQ(named("cs_CZ").name, "\u010ce\u0161tina");
+    EXPECT_EQ(named("nl_NL").name, "Nederlands");
+    EXPECT_EQ(named("tr_TR").name, "T\u00fcrk\u00e7e");
+    EXPECT_EQ(named("uk_UA").name, "\u0423\u043a\u0440\u0430\u0457\u043d\u0441\u044c\u043a\u0430");
     EXPECT_EQ(named("id_ID").name, "Indonesia");
     EXPECT_EQ(named("ms_MY").name, "Melayu");
     EXPECT_EQ(named("vi_VN").name, "Ti\u1ebfng Vi\u1ec7t");
@@ -56,6 +59,9 @@ TEST(Languages, sessionLanguageChoosesARow)
     EXPECT_EQ(codeFor("de_AT"), "de_DE");
     EXPECT_EQ(codeFor("fr_CA"), "fr_FR");
     EXPECT_EQ(codeFor("ja_JP"), "ja_JP");
+    EXPECT_EQ(codeFor("nl_BE"), "nl_NL");
+    EXPECT_EQ(codeFor("tr"), "tr_TR");
+    EXPECT_EQ(codeFor("uk_UA"), "uk_UA");
     EXPECT_EQ(codeFor("pt"), "pt_BR");
     EXPECT_EQ(codeFor("pt_PT"), "pt_BR");
     EXPECT_EQ(codeFor("zh"), "zh_Hans_CN");

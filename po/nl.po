@@ -1,0 +1,461 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"PO-Revision-Date: 2026-11-29 22:22+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: common/partitioning.cpp
+msgid "The disk has no partition table. Create one first."
+msgstr "De schijf heeft geen partitietabel. Maak er eerst een aan."
+
+#: common/partitioning.cpp
+msgid "A disk with an MBR partition table holds at most four partitions."
+msgstr "Een schijf met een MBR-partitietabel bevat maximaal vier partities."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{mount}” is not a mount point the system can use."
+msgstr "“{mount}” is geen koppelpunt dat het systeem kan gebruiken."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Two partitions are given “{mount}”."
+msgstr "Twee partities hebben “{mount}” gekregen."
+
+#: common/partitioning.cpp
+msgid "Only a disk with a GPT partition table needs a BIOS boot partition."
+msgstr "Alleen een schijf met een GPT-partitietabel heeft een BIOS-opstartpartitie nodig."
+
+#: common/partitioning.cpp
+msgid "Only a new partition, or one made for it, can be the BIOS boot partition."
+msgstr "Alleen een nieuwe partitie, of een die ervoor is gemaakt, kan de BIOS-opstartpartitie zijn."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” must be formatted."
+msgstr "De partitie voor “{mount}” moet worden geformatteerd."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{type}” cannot be used for “{mount}”."
+msgstr "“{type}” kan niet worden gebruikt voor “{mount}”."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds no file system; format it to use it there."
+msgstr "De partitie voor “{mount}” bevat geen bestandssysteem; formatteer haar om haar daar te gebruiken."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds “{type}”; format it to use it there."
+msgstr "De partitie voor “{mount}” bevat “{type}”; formatteer haar om haar daar te gebruiken."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose a partition for the system: give one the mount point “{mount}”."
+msgstr "Kies een partitie voor het systeem: geef er een het koppelpunt “{mount}”."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” needs at least {size} GB."
+msgstr "De partitie voor “{mount}” heeft minstens {size} GB nodig."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose an EFI system partition: give one the mount point “{mount}”."
+msgstr "Kies een EFI-systeempartitie: geef er een het koppelpunt “{mount}”."
+
+#: common/partitioning.cpp
+msgid "The EFI system partition needs at least 32 MB."
+msgstr "De EFI-systeempartitie heeft minstens 32 MB nodig."
+
+#: common/partitioning.cpp
+msgid "Add a 1 MB partition used as BIOS boot, for the boot loader."
+msgstr "Voeg een partitie van 1 MB toe als BIOS-opstartpartitie, voor de bootloader."
+
+#: src/backend.cpp
+msgid "The installer service stopped unexpectedly."
+msgstr "De installatiedienst is onverwacht gestopt."
+
+#: src/backend.cpp
+msgid "The system bus cannot be reached."
+msgstr "De systeembus is niet bereikbaar."
+
+#: src/backend.cpp
+msgid "The disks cannot be listed."
+msgstr "De schijven kunnen niet worden weergegeven."
+
+#: src/backend.cpp
+msgid "The file systems cannot be listed."
+msgstr "De bestandssystemen kunnen niet worden weergegeven."
+
+#: src/backend.cpp
+msgid "The partitions cannot be read."
+msgstr "De partities kunnen niet worden gelezen."
+
+#: src/installerwindow.cpp data/cutefish-installer.desktop
+#: data/cutefish-installer-autostart.desktop
+msgid "Install Cutefish"
+msgstr "Cutefish installeren"
+
+#: src/installerwindow.cpp
+msgid "Continue"
+msgstr "Doorgaan"
+
+#: src/installerwindow.cpp
+msgid "Back"
+msgstr "Terug"
+
+#: src/installerwindow.cpp
+msgid "Try Cutefish"
+msgstr "Cutefish proberen"
+
+#. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
+#: src/installerwindow.cpp
+msgid "Partition Manually"
+msgstr "Handmatig partitioneren"
+
+#: src/installerwindow.cpp
+msgid "Install"
+msgstr "Installeren"
+
+#: src/installerwindow.cpp
+msgid "Erase Disk and Install"
+msgstr "Schijf wissen en installeren"
+
+#. TRANSLATORS: After a successful installation: go on using the live system instead of restarting.
+#: src/installerwindow.cpp
+msgid "Keep Trying"
+msgstr "Verder proberen"
+
+#: src/installerwindow.cpp
+msgid "Close"
+msgstr "Sluiten"
+
+#: src/installerwindow.cpp
+msgid "Restart Now"
+msgstr "Nu herstarten"
+
+#: src/installerwindow.cpp
+msgid "Try Again"
+msgstr "Opnieuw proberen"
+
+#: src/pages.cpp
+msgid "Choose Your Language"
+msgstr "Kies je taal"
+
+#: src/pages.cpp
+msgid "The installer and the installed system use this language."
+msgstr "Het installatieprogramma en het geïnstalleerde systeem gebruiken deze taal."
+
+#: src/pages.cpp
+msgid "Welcome to Cutefish"
+msgstr "Welkom bij Cutefish"
+
+#: src/pages.cpp
+msgid "Try Cutefish without changing your computer, or install it now."
+msgstr "Probeer Cutefish zonder je computer te wijzigen, of installeer het nu."
+
+#: src/pages.cpp
+msgid "Choose a Disk"
+msgstr "Kies een schijf"
+
+#: src/pages.cpp
+msgid "Cutefish uses the whole disk. Everything on it will be erased."
+msgstr "Cutefish gebruikt de hele schijf. Alles wat erop staat, wordt gewist."
+
+#. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Too small, needs {size}"
+msgstr "Te klein, {size} nodig"
+
+#: src/pages.cpp
+msgid "No disk was found to install on."
+msgstr "Er is geen schijf gevonden om op te installeren."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "The disks cannot be listed: {error}"
+msgstr "De schijven kunnen niet worden weergegeven: {error}"
+
+#: src/pages.cpp
+msgid "Create Your Account"
+msgstr "Maak je account aan"
+
+#: src/pages.cpp
+msgid "This account can change settings and install software."
+msgstr "Met dit account kun je instellingen wijzigen en software installeren."
+
+#: src/pages.cpp
+msgid "Full name"
+msgstr "Volledige naam"
+
+#: src/pages.cpp
+msgid "User name"
+msgstr "Gebruikersnaam"
+
+#: src/pages.cpp
+msgid "Computer name"
+msgstr "Computernaam"
+
+#: src/pages.cpp
+msgid "Password"
+msgstr "Wachtwoord"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/pages.cpp
+msgid "Verify"
+msgstr "Bevestigen"
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/pages.cpp
+msgid "Required"
+msgstr "Vereist"
+
+#: src/pages.cpp
+msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
+msgstr "Een gebruikersnaam begint met een kleine letter en bevat alleen a–z, 0–9, “-” en “_”."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "“{name}” is taken by the system. Choose another user name."
+msgstr "“{name}” is in gebruik door het systeem. Kies een andere gebruikersnaam."
+
+#: src/pages.cpp
+msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
+msgstr "Een computernaam bevat alleen letters, cijfers en koppeltekens, en begint of eindigt niet met een koppelteken."
+
+#: src/pages.cpp
+msgid "The passwords do not match."
+msgstr "De wachtwoorden komen niet overeen."
+
+#: src/pages.cpp
+msgid "Choose Your Time Zone"
+msgstr "Kies je tijdzone"
+
+#: src/pages.cpp
+msgid "The clock follows the time zone. You can change it later in Settings."
+msgstr "De klok volgt de tijdzone. Je kunt dit later wijzigen in Instellingen."
+
+#: src/pages.cpp
+msgid "Search for a city or country"
+msgstr "Zoek een stad of land"
+
+#. TRANSLATORS: Where the cities found would be listed, when the search finds none.
+#: src/pages.cpp
+msgid "No Results"
+msgstr "Geen resultaten"
+
+#: src/pages.cpp
+msgid "Ready to Install"
+msgstr "Klaar om te installeren"
+
+#: src/pages.cpp
+msgid "Check your choices. Go back to change any of them."
+msgstr "Controleer je keuzes. Ga terug om er een te wijzigen."
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Partitioned manually, {disk}"
+msgstr "Handmatig gepartitioneerd, {disk}"
+
+#: src/pages.cpp
+msgid "No existing partition is erased."
+msgstr "Er wordt geen bestaande partitie gewist."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {disk} will be erased. This cannot be undone."
+msgstr "Alles op {disk} wordt gewist. Dit kan niet ongedaan worden gemaakt."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted. This cannot be undone."
+msgstr "Alle partities op {disk} worden verwijderd. Dit kan niet ongedaan worden gemaakt."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {partitions} will be erased. This cannot be undone."
+msgstr "Alles op {partitions} wordt gewist. Dit kan niet ongedaan worden gemaakt."
+
+#: src/pages.cpp
+msgid "Installing Cutefish"
+msgstr "Cutefish wordt geïnstalleerd"
+
+#: src/pages.cpp
+msgid "Keep the computer on until the installation is complete."
+msgstr "Laat de computer aanstaan totdat de installatie is voltooid."
+
+#: src/pages.cpp
+msgid "Preparing the disk…"
+msgstr "Schijf voorbereiden…"
+
+#: src/pages.cpp
+msgid "Copying the system…"
+msgstr "Systeem kopiëren…"
+
+#: src/pages.cpp
+msgid "Setting up your account and settings…"
+msgstr "Je account en instellingen instellen…"
+
+#: src/pages.cpp
+msgid "Installing the boot loader…"
+msgstr "Bootloader installeren…"
+
+#: src/pages.cpp
+msgid "Finishing…"
+msgstr "Afronden…"
+
+#: src/pages.cpp
+msgid "Cutefish Is Installed"
+msgstr "Cutefish is geïnstalleerd"
+
+#: src/pages.cpp
+msgid "Restart the computer and remove the installation medium to start using Cutefish."
+msgstr "Start de computer opnieuw op en verwijder het installatiemedium om Cutefish te gaan gebruiken."
+
+#: src/pages.cpp
+msgid "The Installation Failed"
+msgstr "De installatie is mislukt"
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Cutefish could not be installed. The details are in {path}."
+msgstr "Cutefish kan niet worden geïnstalleerd. De details staan in {path}."
+
+#. TRANSLATORS: What a partition is used for: nothing.
+#: src/partitionpage.cpp
+msgid "Not used"
+msgstr "Niet gebruikt"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (system)"
+msgstr "{mount} (systeem)"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/boot/efi".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (EFI system)"
+msgstr "{mount} (EFI-systeem)"
+
+#. TRANSLATORS: What a partition is used for: swap space.
+#: src/partitionpage.cpp
+msgid "Swap"
+msgstr "Swap"
+
+#. TRANSLATORS: What a partition is used for: the boot loader on a computer without UEFI.
+#: src/partitionpage.cpp
+msgid "BIOS boot"
+msgstr "BIOS-opstart"
+
+#. TRANSLATORS: Marks a partition that exists and will be formatted.
+#: src/partitionpage.cpp
+msgid "Format"
+msgstr "Formatteren"
+
+#: src/partitionpage.cpp
+msgid "Free space"
+msgstr "Vrije ruimte"
+
+#: src/partitionpage.cpp
+msgid "New partition"
+msgstr "Nieuwe partitie"
+
+#: src/partitionpage.cpp
+msgid "Size"
+msgstr "Grootte"
+
+#: src/partitionpage.cpp
+msgid "Use as"
+msgstr "Gebruiken als"
+
+#: src/partitionpage.cpp
+msgid "File system"
+msgstr "Bestandssysteem"
+
+#: src/partitionpage.cpp
+msgid "Format this partition"
+msgstr "Deze partitie formatteren"
+
+#: src/partitionpage.cpp
+msgid "Cancel"
+msgstr "Annuleren"
+
+#: src/partitionpage.cpp
+msgid "Add"
+msgstr "Toevoegen"
+
+#: src/partitionpage.cpp
+msgid "Save"
+msgstr "Opslaan"
+
+#: src/partitionpage.cpp
+msgid "Partition the Disk"
+msgstr "Schijf partitioneren"
+
+#: src/partitionpage.cpp
+msgid "New Partition Table"
+msgstr "Nieuwe partitietabel"
+
+#: src/partitionpage.cpp
+msgid "Add…"
+msgstr "Toevoegen…"
+
+#: src/partitionpage.cpp
+msgid "Edit…"
+msgstr "Bewerken…"
+
+#: src/partitionpage.cpp
+msgid "Delete"
+msgstr "Verwijderen"
+
+#. TRANSLATORS: "Partition" is the header of the column of partition names.
+#: src/partitionpage.cpp
+msgid "Partition"
+msgstr "Partitie"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Nothing changes on {disk} until you install."
+msgstr "Er verandert niets op {disk} totdat je installeert."
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "The partitions cannot be read: {error}"
+msgstr "De partities kunnen niet worden gelezen: {error}"
+
+#: src/partitionpage.cpp
+msgid "Create a new partition table?"
+msgstr "Een nieuwe partitietabel aanmaken?"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgstr "Alle partities op {disk} worden verwijderd wanneer Cutefish wordt geïnstalleerd."
+
+#: src/partitionpage.cpp
+msgid "Add Partition"
+msgstr "Partitie toevoegen"
+
+#: src/partitionpage.cpp
+msgid "New Partition"
+msgstr "Nieuwe partitie"
+
+#: data/cutefish-installer.desktop
+msgid "Install Cutefish on this computer"
+msgstr "Cutefish op deze computer installeren"
+
+#: data/cutefish-installer.desktop
+msgid "Installer;Install;Setup;Disk;"
+msgstr "Installatieprogramma;Installeren;Instellen;Schijf;Installer;Install;Setup;Disk;"

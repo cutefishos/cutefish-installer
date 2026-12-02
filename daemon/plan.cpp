@@ -186,7 +186,9 @@ std::string grubConfig()
 {
     return "GRUB_DISABLE_OS_PROBER=false\n"
            "GRUB_TIMEOUT_STYLE=hidden\n"
-           "GRUB_TIMEOUT=0\n";
+           "GRUB_TIMEOUT=0\n"
+           "GRUB_TERMINAL_OUTPUT=console\n"
+           "GRUB_GFXPAYLOAD_LINUX=keep\n";
 }
 
 std::string grubTimeoutScript()
@@ -200,13 +202,42 @@ std::string grubTimeoutScript()
            "inside && /menuentry / { found = 1; exit }\n"
            "END { exit (found ? 0 : 1) }\n"
            "' /boot/grub/grub.cfg.new; then\n"
+           "    . /usr/share/grub/grub-mkconfig_lib\n"
            "    cat << 'EOF'\n"
+           "if loadfont unicode ; then\n"
+           "  set gfxmode=auto\n"
+           "  load_video\n"
+           "  insmod gfxterm\n"
+           "  terminal_output gfxterm\n"
+           "EOF\n"
+           "    theme=/usr/share/grub/themes/cutefish/theme.txt\n"
+           "    if [ -f \"${theme}\" ] && is_path_readable_by_grub \"${theme}\"; then\n"
+           "        prepare_grub_to_access_device \"$(grub-probe --target=device \"${theme}\")\"\n"
+           "        theme_path=\"$(make_system_path_relative_to_its_root \"${theme}\")\"\n"
+           "        cat << EOF\n"
+           "  insmod gfxmenu\n"
+           "  insmod png\n"
+           "  set theme=(\\$root)${theme_path}\n"
+           "  export theme\n"
+           "EOF\n"
+           "    fi\n"
+           "    cat << 'EOF'\n"
+           "fi\n"
            "set timeout_style=menu\n"
            "if [ \"${timeout}\" = 0 ]; then\n"
            "  set timeout=5\n"
            "fi\n"
            "EOF\n"
            "fi\n";
+}
+
+std::string quietGrubLinuxWrapper()
+{
+    return "#!/bin/sh\n"
+           "set -e\n"
+           "\n"
+           "[ -r /etc/grub.d/10_linux.dpkg-divert ]\n"
+           "sed 's/^quiet_boot=\"0\"$/quiet_boot=\"1\"/' /etc/grub.d/10_linux.dpkg-divert | /bin/sh\n";
 }
 
 std::optional<double> unsquashfsProgress(std::string_view line)

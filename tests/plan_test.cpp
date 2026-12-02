@@ -58,12 +58,21 @@ TEST(Plan, grub)
 {
     EXPECT_EQ(plan::grubConfig(), "GRUB_DISABLE_OS_PROBER=false\n"
                                   "GRUB_TIMEOUT_STYLE=hidden\n"
-                                  "GRUB_TIMEOUT=0\n");
+                                  "GRUB_TIMEOUT=0\n"
+                                  "GRUB_TERMINAL_OUTPUT=console\n"
+                                  "GRUB_GFXPAYLOAD_LINUX=keep\n");
     const std::string script = plan::grubTimeoutScript();
     EXPECT_TRUE(script.starts_with("#!/bin/sh\n"));
     EXPECT_NE(script.find("30_os-prober"), std::string::npos);
+    EXPECT_NE(script.find("terminal_output gfxterm\n"), std::string::npos);
+    EXPECT_NE(script.find("is_path_readable_by_grub"), std::string::npos);
     EXPECT_NE(script.find("set timeout_style=menu\n"), std::string::npos);
     EXPECT_NE(script.find("set timeout=5\n"), std::string::npos);
+
+    const std::string wrapper = plan::quietGrubLinuxWrapper();
+    EXPECT_TRUE(wrapper.starts_with("#!/bin/sh\n"));
+    EXPECT_NE(wrapper.find("/etc/grub.d/10_linux.dpkg-divert"), std::string::npos);
+    EXPECT_NE(wrapper.find("quiet_boot=\"1\""), std::string::npos);
 }
 
 TEST(Plan, mountOrder)

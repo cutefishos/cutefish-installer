@@ -441,6 +441,15 @@ bool InstallJob::installBootloader()
     fs::create_directories(inTarget("/etc/grub.d"), error);
     if (!writeFile(inTarget("/etc/grub.d/35_cutefish_timeout"), plan::grubTimeoutScript(), 0755))
         return false;
+    const std::string grubLinux = inTarget("/etc/grub.d/10_linux");
+    const std::string diverted = inTarget("/etc/grub.d/10_linux.dpkg-divert");
+    if (fs::exists(grubLinux, error) && !fs::exists(diverted, error)) {
+        if (!chroot({"dpkg-divert", "--local", "--rename", "--divert", "/etc/grub.d/10_linux.dpkg-divert", "--add",
+                     "/etc/grub.d/10_linux"}))
+            return false;
+        if (!writeFile(grubLinux, plan::quietGrubLinuxWrapper(), 0755))
+            return false;
+    }
     return chroot({"update-grub"});
 }
 

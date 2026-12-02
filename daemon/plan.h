@@ -68,9 +68,14 @@ std::string efiTarget();
 // skip the boot menu when only this one is installed.
 std::string grubConfig();
 
-// /etc/grub.d/35_cutefish_timeout: restore the boot menu when os-prober added
-// another operating system.
+// /etc/grub.d/35_cutefish_timeout: restore the graphical boot menu when
+// os-prober added another operating system.
 std::string grubTimeoutScript();
+
+// /etc/grub.d/10_linux wrapper that runs the dpkg-diverted script with
+// quiet_boot enabled so GRUB omits the top-left loading messages on normal
+// boots while package upgrades still update the diverted file.
+std::string quietGrubLinuxWrapper();
 
 // A percentage line of unsquashfs -percentage, as a fraction.
 std::optional<double> unsquashfsProgress(std::string_view line);

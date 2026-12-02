@@ -432,10 +432,14 @@ bool InstallJob::installBootloader()
     }
     if (!chroot(command))
         return false;
-    // The boot menu lists the other systems on this computer.
+    // The boot menu lists the other systems on this computer and skips the
+    // wait when this is the only one.
     std::error_code error;
     fs::create_directories(inTarget("/etc/default/grub.d"), error);
-    if (!writeFile(inTarget("/etc/default/grub.d/cutefish-installer.cfg"), "GRUB_DISABLE_OS_PROBER=false\n"))
+    if (!writeFile(inTarget("/etc/default/grub.d/cutefish-installer.cfg"), plan::grubConfig()))
+        return false;
+    fs::create_directories(inTarget("/etc/grub.d"), error);
+    if (!writeFile(inTarget("/etc/grub.d/35_cutefish_timeout"), plan::grubTimeoutScript(), 0755))
         return false;
     return chroot({"update-grub"});
 }

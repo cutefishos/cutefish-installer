@@ -50,8 +50,20 @@ TEST(Plan, fstab)
                     "UUID=R / ext4 defaults,noatime 0 1\n"
                     "UUID=H /home btrfs defaults,noatime 0 0\n"
                     "UUID=V /var ext4 defaults,noatime 0 2\n"
-                    "UUID=E /boot/efi vfat umask=0077 0 1\n"
+                    "UUID=E /boot/efi vfat umask=0077,nofail 0 0\n"
                     "UUID=S none swap sw 0 0\n");
+}
+
+TEST(Plan, grub)
+{
+    EXPECT_EQ(plan::grubConfig(), "GRUB_DISABLE_OS_PROBER=false\n"
+                                  "GRUB_TIMEOUT_STYLE=hidden\n"
+                                  "GRUB_TIMEOUT=0\n");
+    const std::string script = plan::grubTimeoutScript();
+    EXPECT_TRUE(script.starts_with("#!/bin/sh\n"));
+    EXPECT_NE(script.find("30_os-prober"), std::string::npos);
+    EXPECT_NE(script.find("set timeout_style=menu\n"), std::string::npos);
+    EXPECT_NE(script.find("set timeout=5\n"), std::string::npos);
 }
 
 TEST(Plan, mountOrder)

@@ -64,6 +64,14 @@ std::vector<std::string> bootloaderPackages(bool uefi);
 // grub-install's --target for this processor's UEFI.
 std::string efiTarget();
 
+// /etc/default/grub.d/cutefish-installer.cfg: probe other operating systems and
+// skip the boot menu when only this one is installed.
+std::string grubConfig();
+
+// /etc/grub.d/35_cutefish_timeout: restore the boot menu when os-prober added
+// another operating system.
+std::string grubTimeoutScript();
+
 // A percentage line of unsquashfs -percentage, as a fraction.
 std::optional<double> unsquashfsProgress(std::string_view line);
 

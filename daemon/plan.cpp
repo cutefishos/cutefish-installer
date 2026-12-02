@@ -26,7 +26,12 @@ std::string fstab(const std::vector<Mount>& mounts)
         if (mount.mountPoint == installer::kMountSwap) {
             text += device + " none swap sw 0 0\n";
         } else if (mount.fsType == "vfat") {
-            text += device + ' ' + mount.mountPoint + " vfat umask=0077 0 1\n";
+            // nofail keeps /boot/efi off local-fs.target without automount,
+            // which grub-install skips when reading mountinfo.
+            const char* options = mount.mountPoint == "/boot/efi"
+                    ? "umask=0077,nofail 0 0"
+                    : "umask=0077 0 1";
+            text += device + ' ' + mount.mountPoint + " vfat " + options + '\n';
         } else {
             // fsck checks ext4 only: the root first, the rest after it.
             const char* pass = mount.fsType != "ext4" ? "0" : mount.mountPoint == "/" ? "1" : "2";
@@ -175,6 +180,33 @@ std::string efiTarget()
 #else
     return "x86_64-efi";
 #endif
+}
+
+std::string grubConfig()
+{
+    return "GRUB_DISABLE_OS_PROBER=false\n"
+           "GRUB_TIMEOUT_STYLE=hidden\n"
+           "GRUB_TIMEOUT=0\n";
+}
+
+std::string grubTimeoutScript()
+{
+    return "#!/bin/sh\n"
+           "set -e\n"
+           "\n"
+           "if [ -r /boot/grub/grub.cfg.new ] && awk '\n"
+           "/^### BEGIN \\/etc\\/grub\\.d\\/30_os-prober ###$/ { inside = 1; next }\n"
+           "/^### END \\/etc\\/grub\\.d\\/30_os-prober ###$/ { inside = 0 }\n"
+           "inside && /menuentry / { found = 1; exit }\n"
+           "END { exit (found ? 0 : 1) }\n"
+           "' /boot/grub/grub.cfg.new; then\n"
+           "    cat << 'EOF'\n"
+           "set timeout_style=menu\n"
+           "if [ \"${timeout}\" = 0 ]; then\n"
+           "  set timeout=5\n"
+           "fi\n"
+           "EOF\n"
+           "fi\n";
 }
 
 std::optional<double> unsquashfsProgress(std::string_view line)

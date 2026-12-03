@@ -1,0 +1,494 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/cutefish-installer/issues\n"
+"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"PO-Revision-Date: 2026-12-03 21:16+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: common/partitioning.cpp
+msgid "The disk has no partition table. Create one first."
+msgstr "Disken har ingen partitionstabell. Skapa en först."
+
+#: common/partitioning.cpp
+msgid "A disk with an MBR partition table holds at most four partitions."
+msgstr "En disk med en MBR-partitionstabell rymmer högst fyra partitioner."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{mount}” is not a mount point the system can use."
+msgstr "”{mount}” är inte en monteringspunkt som systemet kan använda."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Two partitions are given “{mount}”."
+msgstr "Två partitioner har fått monteringspunkten ”{mount}”."
+
+#: common/partitioning.cpp
+msgid "Only a disk with a GPT partition table needs a BIOS boot partition."
+msgstr ""
+"Endast en disk med en GPT-partitionstabell behöver en BIOS-startpartition."
+
+#: common/partitioning.cpp
+msgid ""
+"Only a new partition, or one made for it, can be the BIOS boot partition."
+msgstr ""
+"BIOS-startpartitionen måste vara ny eller ha skapats för detta ändamål."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” must be formatted."
+msgstr "Partitionen för \"{mount}\" måste formateras."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{type}” cannot be used for “{mount}”."
+msgstr "”{type}” kan inte användas för ”{mount}”."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid ""
+"The partition for “{mount}” holds no file system; format it to use it there."
+msgstr ""
+"Partitionen för \"{mount}\" innehåller inget filsystem; formatera den för "
+"att använda den där."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds “{type}”; format it to use it there."
+msgstr ""
+"Partitionen för \"{mount}\" innehåller \"{type}\"; formatera den för att "
+"använda den där."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose a partition for the system: give one the mount point “{mount}”."
+msgstr ""
+"Välj en partition för systemet och ange monteringspunkten ”{mount}” för den."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” needs at least {size} GB."
+msgstr "Partitionen för \"{mount}\" behöver minst {size} GB."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose an EFI system partition: give one the mount point “{mount}”."
+msgstr ""
+"Välj en EFI-systempartition och ange monteringspunkten ”{mount}” för den."
+
+#: common/partitioning.cpp
+msgid "The EFI system partition needs at least 32 MB."
+msgstr "EFI-systempartitionen behöver minst 32 MB."
+
+#: common/partitioning.cpp
+msgid "Add a 1 MB partition used as BIOS boot, for the boot loader."
+msgstr "Lägg till en partition på 1 MB för BIOS-start och starthanteraren."
+
+#: src/backend.cpp
+msgid "The installer service stopped unexpectedly."
+msgstr "Installationstjänsten stoppade oväntat."
+
+#: src/backend.cpp
+msgid "The system bus cannot be reached."
+msgstr "Systembussen kan inte nås."
+
+#: src/backend.cpp
+msgid "The disks cannot be listed."
+msgstr "Diskarna kan inte listas."
+
+#: src/backend.cpp
+msgid "The file systems cannot be listed."
+msgstr "Filsystemen kan inte listas."
+
+#: src/backend.cpp
+msgid "The partitions cannot be read."
+msgstr "Partitionerna kan inte läsas."
+
+#: src/installerwindow.cpp data/cutefish-installer.desktop
+#: data/cutefish-installer-autostart.desktop
+msgid "Install Cutefish"
+msgstr "Installera Cutefish"
+
+#: src/installerwindow.cpp
+msgid "Continue"
+msgstr "Fortsätt"
+
+#: src/installerwindow.cpp
+msgid "Back"
+msgstr "Tillbaka"
+
+#: src/installerwindow.cpp
+msgid "Try Cutefish"
+msgstr "Prova Cutefish"
+
+#. TRANSLATORS: A button: choose the partitions by hand instead of erasing the
+#. disk.
+#: src/installerwindow.cpp
+msgid "Partition Manually"
+msgstr "Partitionera manuellt"
+
+#: src/installerwindow.cpp
+msgid "Install"
+msgstr "Installera"
+
+#: src/installerwindow.cpp
+msgid "Erase Disk and Install"
+msgstr "Radera disk och installera"
+
+#. TRANSLATORS: After a successful installation: go on using the live system
+#. instead of restarting.
+#: src/installerwindow.cpp
+msgid "Keep Trying"
+msgstr "Fortsätt försöka"
+
+#: src/installerwindow.cpp
+msgid "Close"
+msgstr "Stäng"
+
+#: src/installerwindow.cpp
+msgid "Restart Now"
+msgstr "Starta om nu"
+
+#: src/installerwindow.cpp
+msgid "Try Again"
+msgstr "Försök igen"
+
+#: src/pages.cpp
+msgid "Choose Your Language"
+msgstr "Välj ditt språk"
+
+#: src/pages.cpp
+msgid "The installer and the installed system use this language."
+msgstr ""
+"Installationsprogrammet och det installerade systemet använder det här "
+"språket."
+
+#: src/pages.cpp
+msgid "Welcome to Cutefish"
+msgstr "Välkommen till Cutefish"
+
+#: src/pages.cpp
+msgid "Try Cutefish without changing your computer, or install it now."
+msgstr ""
+"Prova Cutefish utan att ändra något på datorn eller installera systemet nu."
+
+#: src/pages.cpp
+msgid "Choose a Disk"
+msgstr "Välj en disk"
+
+#: src/pages.cpp
+msgid "Cutefish uses the whole disk. Everything on it will be erased."
+msgstr "Cutefish använder hela disken. Allt innehåll på den raderas."
+
+#. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Too small, needs {size}"
+msgstr "För liten. Kräver {size}."
+
+#: src/pages.cpp
+msgid "No disk was found to install on."
+msgstr "Ingen disk hittades att installera på."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "The disks cannot be listed: {error}"
+msgstr "Diskarna kan inte listas: {error}"
+
+#: src/pages.cpp
+msgid "Create Your Account"
+msgstr "Skapa ditt konto"
+
+#: src/pages.cpp
+msgid "This account can change settings and install software."
+msgstr "Med det här kontot kan du ändra inställningar och installera program."
+
+#: src/pages.cpp
+msgid "Full name"
+msgstr "Fullständigt namn"
+
+#: src/pages.cpp
+msgid "User name"
+msgstr "Användarnamn"
+
+#: src/pages.cpp
+msgid "Computer name"
+msgstr "Datornamn"
+
+#: src/pages.cpp
+msgid "Password"
+msgstr "Lösenord"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/pages.cpp
+msgid "Verify"
+msgstr "Verifiera"
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/pages.cpp
+msgid "Required"
+msgstr "Krävs"
+
+#: src/pages.cpp
+msgid ""
+"A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and "
+"“_”."
+msgstr ""
+"Ett användarnamn börjar med en liten bokstav och använder endast a–z, 0–9, "
+"“-” och “_”."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "“{name}” is taken by the system. Choose another user name."
+msgstr "”{name}” används av systemet. Välj ett annat användarnamn."
+
+#: src/pages.cpp
+msgid ""
+"A computer name uses only letters, digits and hyphens, and does not start or"
+" end with a hyphen."
+msgstr ""
+"Ett datornamn använder bara bokstäver, siffror och bindestreck och börjar "
+"eller slutar inte med ett bindestreck."
+
+#: src/pages.cpp
+msgid "The passwords do not match."
+msgstr "Lösenorden stämmer inte överens."
+
+#: src/pages.cpp
+msgid "Choose Your Time Zone"
+msgstr "Välj din tidszon"
+
+#: src/pages.cpp
+msgid "The clock follows the time zone. You can change it later in Settings."
+msgstr ""
+"Klockan ställs efter tidszonen. Du kan ändra den senare i Inställningar."
+
+#: src/pages.cpp
+msgid "Search for a city or country"
+msgstr "Sök efter en stad eller ett land"
+
+#. TRANSLATORS: Where the cities found would be listed, when the search finds
+#. none.
+#: src/pages.cpp
+msgid "No Results"
+msgstr "Inga resultat"
+
+#: src/pages.cpp
+msgid "Ready to Install"
+msgstr "Klar att installera"
+
+#: src/pages.cpp
+msgid "Check your choices. Go back to change any of them."
+msgstr "Kontrollera dina val. Gå tillbaka om du vill ändra något."
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Partitioned manually, {disk}"
+msgstr "Partitionerad manuellt, {disk}"
+
+#: src/pages.cpp
+msgid "No existing partition is erased."
+msgstr "Ingen befintlig partition raderas."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {disk} will be erased. This cannot be undone."
+msgstr "Allt på {disk} kommer att raderas. Detta kan inte ångras."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted. This cannot be undone."
+msgstr "Varje partition på {disk} kommer att raderas. Detta kan inte ångras."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {partitions} will be erased. This cannot be undone."
+msgstr "Allt på {partitions} kommer att raderas. Detta kan inte ångras."
+
+#: src/pages.cpp
+msgid "Installing Cutefish"
+msgstr "Installerar Cutefish"
+
+#: src/pages.cpp
+msgid "Keep the computer on until the installation is complete."
+msgstr "Låt datorn vara på tills installationen är klar."
+
+#: src/pages.cpp
+msgid "Preparing the disk…"
+msgstr "Förbereder disken..."
+
+#: src/pages.cpp
+msgid "Copying the system…"
+msgstr "Kopierar systemet..."
+
+#: src/pages.cpp
+msgid "Setting up your account and settings…"
+msgstr "Konfigurerar ditt konto och inställningar..."
+
+#: src/pages.cpp
+msgid "Installing the boot loader…"
+msgstr "Installerar starthanteraren..."
+
+#: src/pages.cpp
+msgid "Finishing…"
+msgstr "Avslutar..."
+
+#: src/pages.cpp
+msgid "Cutefish Is Installed"
+msgstr "Cutefish är installerad"
+
+#: src/pages.cpp
+msgid ""
+"Restart the computer and remove the installation medium to start using "
+"Cutefish."
+msgstr ""
+"Starta om datorn och ta bort installationsmediet för att börja använda "
+"Cutefish."
+
+#: src/pages.cpp
+msgid "The Installation Failed"
+msgstr "Installationen misslyckades"
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Cutefish could not be installed. The details are in {path}."
+msgstr "Cutefish kunde inte installeras. Detaljerna finns i {path}."
+
+#. TRANSLATORS: What a partition is used for: nothing.
+#: src/partitionpage.cpp
+msgid "Not used"
+msgstr "Ej använd"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (system)"
+msgstr "{mount} (system)"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/boot/efi".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (EFI system)"
+msgstr "{mount} (EFI-system)"
+
+#. TRANSLATORS: What a partition is used for: swap space.
+#: src/partitionpage.cpp
+msgid "Swap"
+msgstr "Byt"
+
+#. TRANSLATORS: What a partition is used for: the boot loader on a computer
+#. without UEFI.
+#: src/partitionpage.cpp
+msgid "BIOS boot"
+msgstr "BIOS-start"
+
+#. TRANSLATORS: Marks a partition that exists and will be formatted.
+#: src/partitionpage.cpp
+msgid "Format"
+msgstr "Format"
+
+#: src/partitionpage.cpp
+msgid "Free space"
+msgstr "Fritt utrymme"
+
+#: src/partitionpage.cpp
+msgid "New partition"
+msgstr "Ny partition"
+
+#: src/partitionpage.cpp
+msgid "Size"
+msgstr "Storlek"
+
+#: src/partitionpage.cpp
+msgid "Use as"
+msgstr "Använd som"
+
+#: src/partitionpage.cpp
+msgid "File system"
+msgstr "Filsystem"
+
+#: src/partitionpage.cpp
+msgid "Format this partition"
+msgstr "Formatera den här partitionen"
+
+#: src/partitionpage.cpp
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/partitionpage.cpp
+msgid "Add"
+msgstr "Lägg till"
+
+#: src/partitionpage.cpp
+msgid "Save"
+msgstr "Spara"
+
+#: src/partitionpage.cpp
+msgid "Partition the Disk"
+msgstr "Partitionera disken"
+
+#: src/partitionpage.cpp
+msgid "New Partition Table"
+msgstr "Ny partitionstabell"
+
+#: src/partitionpage.cpp
+msgid "Add…"
+msgstr "Lägg till..."
+
+#: src/partitionpage.cpp
+msgid "Edit…"
+msgstr "Redigera..."
+
+#: src/partitionpage.cpp
+msgid "Delete"
+msgstr "Ta bort"
+
+#. TRANSLATORS: "Partition" is the header of the column of partition names.
+#: src/partitionpage.cpp
+msgid "Partition"
+msgstr "Partition"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Nothing changes on {disk} until you install."
+msgstr "Ingenting ändras på {disk} förrän du installerar."
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "The partitions cannot be read: {error}"
+msgstr "Partitionerna kan inte läsas: {error}"
+
+#: src/partitionpage.cpp
+msgid "Create a new partition table?"
+msgstr "Skapa en ny partitionstabell?"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgstr ""
+"Varje partition på {disk} kommer att raderas när Cutefish installeras."
+
+#: src/partitionpage.cpp
+msgid "Add Partition"
+msgstr "Lägg till partition"
+
+#: src/partitionpage.cpp
+msgid "New Partition"
+msgstr "Ny partition"
+
+#: data/cutefish-installer.desktop
+msgid "Install Cutefish on this computer"
+msgstr "Installera Cutefish på den här datorn"
+
+#: data/cutefish-installer.desktop
+msgid "Installer;Install;Setup;Disk;"
+msgstr "Installationsprogram;Installera;Konfiguration;Disk;"

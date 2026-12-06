@@ -10,6 +10,8 @@ add_library(installer-ui STATIC
     installerwindow.h
     languages.cpp
     languages.h
+    modepage.cpp
+    modepage.h
     pages.cpp
     pages.h
     partitionpage.cpp

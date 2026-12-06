@@ -150,6 +150,15 @@ const std::vector<std::string>& livePackages()
     return packages;
 }
 
+std::string withoutInitramfsUpdates(std::string_view updateInitramfsConf)
+{
+    // update-initramfs sources the file, so the last assignment wins.
+    std::string text(updateInitramfsConf);
+    if (!text.empty() && !text.ends_with('\n'))
+        text += '\n';
+    return text + "update_initramfs=no\n";
+}
+
 std::vector<std::string> installedPackages(std::string_view dpkgQueryOutput)
 {
     std::vector<std::string> packages;

@@ -54,6 +54,10 @@ const std::vector<std::string>& userGroups();
 // The packages only a live system needs.
 const std::vector<std::string>& livePackages();
 
+// initramfs-tools' update-initramfs.conf with updates switched off, so that
+// update-initramfs -u leaves the images as they are.
+std::string withoutInitramfsUpdates(std::string_view updateInitramfsConf);
+
 // The installed packages of dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n'.
 std::vector<std::string> installedPackages(std::string_view dpkgQueryOutput);
 

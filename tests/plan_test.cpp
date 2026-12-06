@@ -99,6 +99,14 @@ TEST(Plan, installedPackages)
     EXPECT_EQ(plan::installedPackages(output), (std::vector<std::string> {"live-boot", "cutefish-installer"}));
 }
 
+TEST(Plan, withoutInitramfsUpdates)
+{
+    EXPECT_EQ(plan::withoutInitramfsUpdates(""), "update_initramfs=no\n");
+    EXPECT_EQ(plan::withoutInitramfsUpdates("update_initramfs=yes\nbackup_initramfs=no\n"),
+              "update_initramfs=yes\nbackup_initramfs=no\nupdate_initramfs=no\n");
+    EXPECT_EQ(plan::withoutInitramfsUpdates("update_initramfs=all"), "update_initramfs=all\nupdate_initramfs=no\n");
+}
+
 TEST(Plan, unsquashfsProgress)
 {
     EXPECT_DOUBLE_EQ(*plan::unsquashfsProgress("42"), 0.42);

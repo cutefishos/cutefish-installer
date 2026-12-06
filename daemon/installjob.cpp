@@ -395,9 +395,19 @@ bool InstallJob::removeLivePackages()
     chroot(query, {}, &output);
     const std::vector<std::string> installed = plan::installedPackages(output);
     if (!installed.empty()) {
+        // The purge's initramfs trigger would build an image that the
+        // update-initramfs at the end replaces.
+        const std::string conf = inTarget("/etc/initramfs-tools/update-initramfs.conf");
+        const std::optional<std::string> original = file::read(conf);
+        if (original && !writeFile(conf, plan::withoutInitramfsUpdates(*original)))
+            return false;
+
         std::vector<std::string> purge {"apt-get", "--yes", "purge"};
         purge.insert(purge.end(), installed.begin(), installed.end());
-        if (!chroot(purge))
+        const bool purged = chroot(purge);
+        if (original && !writeFile(conf, *original))
+            return false;
+        if (!purged)
             return false;
     }
     std::error_code error;

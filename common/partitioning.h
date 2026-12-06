@@ -78,6 +78,8 @@ struct PlannedPartition
     bool isNew() const { return number == 0; }
 };
 
+struct FreeSpaceOption;
+
 // The changes to make to one disk, kept as the partitions it will have. Edits
 // apply to it in memory; nothing touches the disk until it is installed.
 class PartitionPlan
@@ -94,6 +96,16 @@ public:
     // A new GPT table with an EFI system partition, or a BIOS boot partition,
     // and the rest for the system.
     static PartitionPlan eraseDisk(DiskLayout layout, bool uefi);
+    // A non-destructive plan using `region`, reusing an existing EFI system
+    // partition or BIOS boot partition when present. Empty when no valid plan
+    // fits in `region`.
+    static std::optional<PartitionPlan> installInFreeSpace(DiskLayout layout, Region region, bool uefi);
+    // Every unallocated region on `layout` that can hold a valid installation,
+    // in disk order.
+    static std::vector<FreeSpaceOption> freeSpaceOptions(const DiskLayout& layout, bool uefi);
+    // Why freeSpaceOptions() is empty, for the user; empty when at least one
+    // option exists.
+    static std::string freeSpaceProblem(const DiskLayout& layout, bool uefi);
 
     const DiskLayout& layout() const { return m_layout; }
     bool hasNewTable() const { return m_newTable; }
@@ -135,6 +147,12 @@ private:
     bool m_newTable = false;
     std::vector<int> m_deleted;
     std::vector<PlannedPartition> m_partitions;
+};
+
+struct FreeSpaceOption
+{
+    PartitionPlan::Region region;
+    PartitionPlan plan;
 };
 
 // The partition type sfdisk takes for a new partition used for this, on a

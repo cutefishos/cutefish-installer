@@ -4,15 +4,43 @@
 #include "partitioning.h"
 
 #include "base/i18n.h"
+#include "base/strings.h"
 
 #include <algorithm>
 #include <set>
 
 namespace dbus = cutefish::base::dbus;
+namespace strings = cutefish::base::strings;
 using cutefish::i18n::format;
 using cutefish::i18n::tr;
 
 static constexpr char kBiosBootType[] = "21686148-6449-6e6f-744e-656564454649";
+static constexpr char kEspType[] = "c12a7328-f81f-11d2-ba4b-00a0c93ec93b";
+
+static std::optional<size_t> findReusableEsp(const std::vector<installer::PlannedPartition>& partitions,
+                                             const std::string& table)
+{
+    for (size_t i = 0; i < partitions.size(); ++i) {
+        const installer::PlannedPartition& partition = partitions[i];
+        if (partition.isNew() || partition.existingFsType != "vfat" || partition.size < installer::kMinimumEspSize)
+            continue;
+        const std::string type = strings::toAsciiLower(partition.type);
+        const bool isEsp = (table == "gpt" && type == kEspType) || (table == "dos" && type == "ef");
+        if (isEsp)
+            return i;
+    }
+    return std::nullopt;
+}
+
+static std::optional<size_t> findReusableBiosBoot(const std::vector<installer::PlannedPartition>& partitions)
+{
+    for (size_t i = 0; i < partitions.size(); ++i) {
+        const installer::PlannedPartition& partition = partitions[i];
+        if (!partition.isNew() && strings::toAsciiLower(partition.type) == kBiosBootType)
+            return i;
+    }
+    return std::nullopt;
+}
 
 static uint64_t alignUp(uint64_t value)
 {
@@ -139,6 +167,81 @@ PartitionPlan PartitionPlan::eraseDisk(DiskLayout layout, bool uefi)
     const Region rest = plan.freeRegions().back();
     plan.add(rest.start, rest.size, "/", "ext4");
     return plan;
+}
+
+std::optional<PartitionPlan> PartitionPlan::installInFreeSpace(DiskLayout layout, Region region, bool uefi)
+{
+    PartitionPlan plan(std::move(layout));
+    if (plan.table().empty())
+        return std::nullopt;
+
+    const std::vector<Region> regions = plan.freeRegions();
+    const bool knownRegion = std::any_of(regions.begin(), regions.end(), [&region](const Region& candidate) {
+        return candidate.start == region.start && candidate.size == region.size;
+    });
+    if (!knownRegion)
+        return std::nullopt;
+
+    uint64_t rootStart = region.start;
+    uint64_t rootSize = region.size;
+
+    if (uefi) {
+        if (const std::optional<size_t> esp = findReusableEsp(plan.m_partitions, plan.table())) {
+            if (!plan.assign(*esp, "/boot/efi", false, "vfat"))
+                return std::nullopt;
+        } else {
+            if (rootSize <= kEspSize || !plan.add(rootStart, kEspSize, "/boot/efi", "vfat"))
+                return std::nullopt;
+            rootStart += kEspSize;
+            rootSize -= kEspSize;
+        }
+    } else if (plan.table() == "gpt") {
+        if (const std::optional<size_t> biosBoot = findReusableBiosBoot(plan.m_partitions)) {
+            if (!plan.assign(*biosBoot, kMountBiosBoot, false, {}))
+                return std::nullopt;
+        } else {
+            if (rootSize <= kMiB || !plan.add(rootStart, kMiB, kMountBiosBoot, {}))
+                return std::nullopt;
+            rootStart += kMiB;
+            rootSize -= kMiB;
+        }
+    }
+
+    if (!plan.add(rootStart, rootSize, "/", "ext4"))
+        return std::nullopt;
+    if (!plan.problem(uefi).empty())
+        return std::nullopt;
+    return plan;
+}
+
+std::vector<FreeSpaceOption> PartitionPlan::freeSpaceOptions(const DiskLayout& layout, bool uefi)
+{
+    std::vector<FreeSpaceOption> options;
+    const PartitionPlan probe(layout);
+    for (const Region& region : probe.freeRegions()) {
+        if (std::optional<PartitionPlan> plan = installInFreeSpace(layout, region, uefi))
+            options.push_back({region, std::move(*plan)});
+    }
+    return options;
+}
+
+std::string PartitionPlan::freeSpaceProblem(const DiskLayout& layout, bool uefi)
+{
+    if (!freeSpaceOptions(layout, uefi).empty())
+        return {};
+    if (layout.table.empty())
+        return tr("The disk has no partition table.");
+
+    const PartitionPlan probe(layout);
+    const bool needsNewEsp = uefi && !findReusableEsp(probe.partitions(), probe.table()).has_value();
+    const bool needsNewBiosBoot = !uefi && probe.table() == "gpt" && !findReusableBiosBoot(probe.partitions()).has_value();
+    const size_t newPartitions = 1 + (needsNewEsp || needsNewBiosBoot ? 1 : 0);
+    if (probe.table() == "dos" && probe.partitions().size() + newPartitions > 4)
+        return tr("An MBR disk holds at most four partitions.");
+
+    const uint64_t needed = kMinimumRootSize + (needsNewEsp ? kEspSize : needsNewBiosBoot ? kMiB : 0);
+    const uint64_t gigabytes = (needed + 999'999'999) / 1'000'000'000;
+    return format(tr("Needs at least {size} GB of unallocated space."), {{"size", std::to_string(gigabytes)}});
 }
 
 std::string PartitionPlan::table() const
@@ -269,7 +372,7 @@ std::string PartitionPlan::problem(bool uefi) const
         if (mountPoint == kMountBiosBoot) {
             if (table() != "gpt")
                 return tr("Only a disk with a GPT partition table needs a BIOS boot partition.");
-            if (!partition.isNew() && partition.type != kBiosBootType)
+            if (!partition.isNew() && strings::toAsciiLower(partition.type) != kBiosBootType)
                 return tr("Only a new partition, or one made for it, can be the BIOS boot partition.");
             continue;
         }

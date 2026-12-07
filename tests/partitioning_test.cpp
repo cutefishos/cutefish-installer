@@ -186,3 +186,142 @@ TEST(Layout, parse)
     EXPECT_EQ(layout->partitions[1].fsType, "btrfs");
     EXPECT_FALSE(parseSfdisk("sfdisk: failed"));
 }
+
+TEST(Partitioning, freeSpaceUefiReusesEsp)
+{
+    const DiskLayout disk = windowsDisk();
+    const std::vector<FreeSpaceOption> options = PartitionPlan::freeSpaceOptions(disk, true);
+    ASSERT_EQ(options.size(), 1u);
+    EXPECT_EQ(PartitionPlan::freeSpaceProblem(disk, true), "");
+
+    const PartitionPlan& plan = options[0].plan;
+    EXPECT_FALSE(plan.hasNewTable());
+    EXPECT_TRUE(plan.deleted().empty());
+    EXPECT_TRUE(plan.erasedPartitions().empty());
+    EXPECT_EQ(plan.problem(true), "");
+    ASSERT_EQ(plan.partitions().size(), 3u);
+    EXPECT_EQ(plan.partitions()[0].mountPoint, "/boot/efi");
+    EXPECT_FALSE(plan.partitions()[0].format);
+    EXPECT_EQ(plan.partitions()[0].fsType, "vfat");
+    EXPECT_TRUE(plan.partitions()[1].mountPoint.empty());
+    EXPECT_TRUE(plan.partitions()[2].isNew());
+    EXPECT_EQ(plan.partitions()[2].mountPoint, "/");
+    EXPECT_EQ(plan.partitions()[2].fsType, "ext4");
+    EXPECT_EQ(plan.partitions()[2].start, options[0].region.start);
+    EXPECT_EQ(plan.partitions()[2].size, options[0].region.size);
+
+    const std::optional<PartitionPlan> roundTripped = PartitionPlan::fromMap(plan.toMap(), disk);
+    ASSERT_TRUE(roundTripped);
+    EXPECT_EQ(roundTripped->problem(true), "");
+}
+
+TEST(Partitioning, freeSpaceUefiCreatesEspWhenMissingOrInvalid)
+{
+    // GPT disk with no ESP at all.
+    DiskLayout noEsp;
+    noEsp.disk = "/dev/sda";
+    noEsp.size = 100 * kGB;
+    noEsp.table = "gpt";
+    noEsp.partitions = {
+            {1, "/dev/sda1", kMiB, 40 * kGB, "0fc63daf-8483-4772-8e79-3d69d8477de4", "ext4", "Data"},
+    };
+    const std::vector<FreeSpaceOption> options = PartitionPlan::freeSpaceOptions(noEsp, true);
+    ASSERT_EQ(options.size(), 1u);
+    const PartitionPlan& plan = options[0].plan;
+    EXPECT_EQ(plan.problem(true), "");
+    EXPECT_TRUE(plan.erasedPartitions().empty());
+    ASSERT_EQ(plan.partitions().size(), 3u);
+    EXPECT_TRUE(plan.partitions()[1].isNew());
+    EXPECT_EQ(plan.partitions()[1].mountPoint, "/boot/efi");
+    EXPECT_EQ(plan.partitions()[1].size, kEspSize);
+    EXPECT_TRUE(plan.partitions()[1].format);
+    EXPECT_TRUE(plan.partitions()[2].isNew());
+    EXPECT_EQ(plan.partitions()[2].mountPoint, "/");
+    EXPECT_EQ(plan.partitions()[2].start, options[0].region.start + kEspSize);
+    EXPECT_EQ(plan.partitions()[2].size, options[0].region.size - kEspSize);
+
+    // Undersized ESP (< 32 MiB) is not reused; a fresh ESP is created instead.
+    DiskLayout tinyEsp = windowsDisk();
+    tinyEsp.partitions[0].size = 16 * kMiB;
+    const std::vector<FreeSpaceOption> tinyOptions = PartitionPlan::freeSpaceOptions(tinyEsp, true);
+    ASSERT_EQ(tinyOptions.size(), 1u);
+    EXPECT_TRUE(tinyOptions[0].plan.partitions()[0].mountPoint.empty());
+    EXPECT_EQ(tinyOptions[0].plan.partitions()[2].mountPoint, "/boot/efi");
+    EXPECT_TRUE(tinyOptions[0].plan.partitions()[2].isNew());
+}
+
+TEST(Partitioning, freeSpaceBiosGptAndMbr)
+{
+    // GPT + BIOS without an existing bios-boot partition creates a 1 MiB one.
+    const std::vector<FreeSpaceOption> gptBios = PartitionPlan::freeSpaceOptions(windowsDisk(), false);
+    ASSERT_EQ(gptBios.size(), 1u);
+    EXPECT_EQ(gptBios[0].plan.problem(false), "");
+    ASSERT_EQ(gptBios[0].plan.partitions().size(), 4u);
+    EXPECT_EQ(gptBios[0].plan.partitions()[2].mountPoint, kMountBiosBoot);
+    EXPECT_EQ(gptBios[0].plan.partitions()[2].size, kMiB);
+    EXPECT_EQ(gptBios[0].plan.partitions()[3].mountPoint, "/");
+
+    // GPT + BIOS with an existing bios-boot partition reuses it.
+    DiskLayout withBiosBoot = windowsDisk();
+    withBiosBoot.partitions[0] = {1, "/dev/sda1", kMiB, kMiB, "21686148-6449-6e6f-744e-656564454649", "", ""};
+    const std::vector<FreeSpaceOption> reusedBios = PartitionPlan::freeSpaceOptions(withBiosBoot, false);
+    ASSERT_EQ(reusedBios.size(), 1u);
+    EXPECT_EQ(reusedBios[0].plan.problem(false), "");
+    ASSERT_EQ(reusedBios[0].plan.partitions().size(), 3u);
+    EXPECT_EQ(reusedBios[0].plan.partitions()[0].mountPoint, kMountBiosBoot);
+    EXPECT_FALSE(reusedBios[0].plan.partitions()[0].isNew());
+
+    // MBR with 3 partitions allows adding a 4th in free space.
+    DiskLayout mbr3;
+    mbr3.disk = "/dev/sda";
+    mbr3.size = 100 * kGB;
+    mbr3.table = "dos";
+    mbr3.partitions = {
+            {1, "/dev/sda1", kMiB, 10 * kGB, "83", "ext4", ""},
+            {2, "/dev/sda2", 11 * kGB, 10 * kGB, "83", "ext4", ""},
+            {3, "/dev/sda3", 22 * kGB, 10 * kGB, "83", "ext4", ""},
+    };
+    const std::vector<FreeSpaceOption> mbrOptions = PartitionPlan::freeSpaceOptions(mbr3, false);
+    ASSERT_EQ(mbrOptions.size(), 1u);
+    EXPECT_EQ(mbrOptions[0].plan.problem(false), "");
+
+    // MBR with 4 partitions cannot add another.
+    DiskLayout mbr4 = mbr3;
+    mbr4.partitions.push_back({4, "/dev/sda4", 33 * kGB, 10 * kGB, "83", "ext4", ""});
+    EXPECT_TRUE(PartitionPlan::freeSpaceOptions(mbr4, false).empty());
+    EXPECT_EQ(PartitionPlan::freeSpaceProblem(mbr4, false), "An MBR disk holds at most four partitions.");
+}
+
+TEST(Partitioning, freeSpaceMultipleRegionsAndErrors)
+{
+    DiskLayout multi;
+    multi.disk = "/dev/sda";
+    multi.size = 120 * kGB;
+    multi.table = "gpt";
+    multi.partitions = {
+            {1, "/dev/sda1", kMiB, 100 * kMiB, "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "vfat", "EFI"},
+            // 20 GB gap before partition 2, 5 GB gap before partition 3, ~50 GB gap after partition 3.
+            {2, "/dev/sda2", 21 * kGB, 20 * kGB, "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7", "ntfs", "Windows"},
+            {3, "/dev/sda3", 46 * kGB, 20 * kGB, "0fc63daf-8483-4772-8e79-3d69d8477de4", "ext4", "Linux"},
+    };
+    const std::vector<FreeSpaceOption> options = PartitionPlan::freeSpaceOptions(multi, true);
+    ASSERT_EQ(options.size(), 2u);
+    EXPECT_LT(options[0].region.start, options[1].region.start);
+    EXPECT_EQ(options[0].plan.problem(true), "");
+    EXPECT_EQ(options[1].plan.problem(true), "");
+    EXPECT_TRUE(PartitionPlan::fromMap(options[0].plan.toMap(), multi).has_value());
+    EXPECT_TRUE(PartitionPlan::fromMap(options[1].plan.toMap(), multi).has_value());
+
+    // Blank disk without a partition table.
+    DiskLayout blank;
+    blank.disk = "/dev/vda";
+    blank.size = 100 * kGB;
+    EXPECT_TRUE(PartitionPlan::freeSpaceOptions(blank, true).empty());
+    EXPECT_EQ(PartitionPlan::freeSpaceProblem(blank, true), "The disk has no partition table.");
+
+    // Full disk without enough unallocated space.
+    DiskLayout full = windowsDisk();
+    full.partitions[1].size = 95 * kGB;
+    EXPECT_TRUE(PartitionPlan::freeSpaceOptions(full, true).empty());
+    EXPECT_EQ(PartitionPlan::freeSpaceProblem(full, true), "Needs at least 12 GB of unallocated space.");
+}

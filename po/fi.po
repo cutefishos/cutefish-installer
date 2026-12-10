@@ -1,0 +1,462 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"PO-Revision-Date: 2026-11-14 10:00+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: common/partitioning.cpp
+msgid "The disk has no partition table. Create one first."
+msgstr "Levylle ei ole osiotaulua. Luo se ensin."
+
+#: common/partitioning.cpp
+msgid "A disk with an MBR partition table holds at most four partitions."
+msgstr "MBR-osiotaulullisella levyllä voi olla enintään neljä osiota."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{mount}” is not a mount point the system can use."
+msgstr "”{mount}” ei ole järjestelmän käyttämä liitospiste."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Two partitions are given “{mount}”."
+msgstr "Kahdelle osiolle on määritetty liitospiste ”{mount}”."
+
+#: common/partitioning.cpp
+msgid "Only a disk with a GPT partition table needs a BIOS boot partition."
+msgstr "Vain GPT-osiotaulullinen levy tarvitsee BIOS-käynnistysosion."
+
+#: common/partitioning.cpp
+msgid "Only a new partition, or one made for it, can be the BIOS boot partition."
+msgstr "BIOS-käynnistysosiona voi käyttää vain uutta osiota tai sitä varten luotua osiota."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” must be formatted."
+msgstr "Liitospisteen ”{mount}” osio on alustettava."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{type}” cannot be used for “{mount}”."
+msgstr "Tyyppiä ”{type}” ei voi käyttää liitospisteessä ”{mount}”."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds no file system; format it to use it there."
+msgstr "Liitospisteen ”{mount}” osiossa ei ole tiedostojärjestelmää. Alusta osio käyttääksesi sitä tässä."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds “{type}”; format it to use it there."
+msgstr "Liitospisteen ”{mount}” osiossa on ”{type}”. Alusta osio käyttääksesi sitä tässä."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose a partition for the system: give one the mount point “{mount}”."
+msgstr "Valitse järjestelmäosio määrittämällä yhdelle osiolle liitospiste ”{mount}”."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” needs at least {size} GB."
+msgstr "Liitospisteen ”{mount}” osion koon on oltava vähintään {size} Gt."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose an EFI system partition: give one the mount point “{mount}”."
+msgstr "Valitse EFI-järjestelmäosio määrittämällä yhdelle osiolle liitospiste ”{mount}”."
+
+#: common/partitioning.cpp
+msgid "The EFI system partition needs at least 32 MB."
+msgstr "EFI-järjestelmäosion koon on oltava vähintään 32 Mt."
+
+#: common/partitioning.cpp
+msgid "Add a 1 MB partition used as BIOS boot, for the boot loader."
+msgstr "Lisää käynnistyslataimen käyttöön 1 Mt:n BIOS-käynnistysosio."
+
+#: src/backend.cpp
+msgid "The installer service stopped unexpectedly."
+msgstr "Asennuspalvelu pysähtyi odottamatta."
+
+#: src/backend.cpp
+msgid "The system bus cannot be reached."
+msgstr "Järjestelmäväylään ei saada yhteyttä."
+
+#: src/backend.cpp
+msgid "The disks cannot be listed."
+msgstr "Levyjä ei voi luetella."
+
+#: src/backend.cpp
+msgid "The file systems cannot be listed."
+msgstr "Tiedostojärjestelmiä ei voi luetella."
+
+#: src/backend.cpp
+msgid "The partitions cannot be read."
+msgstr "Osioita ei voi lukea."
+
+#: src/installerwindow.cpp data/cutefish-installer.desktop
+#: data/cutefish-installer-autostart.desktop
+msgid "Install Cutefish"
+msgstr "Asenna Cutefish"
+
+#: src/installerwindow.cpp
+msgid "Continue"
+msgstr "Jatka"
+
+#: src/installerwindow.cpp
+msgid "Back"
+msgstr "Takaisin"
+
+#: src/installerwindow.cpp
+msgid "Try Cutefish"
+msgstr "Kokeile Cutefishiä"
+
+#. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
+#: src/installerwindow.cpp
+msgid "Partition Manually"
+msgstr "Osioi käsin"
+
+#: src/installerwindow.cpp
+msgid "Install"
+msgstr "Asenna"
+
+#: src/installerwindow.cpp
+msgid "Erase Disk and Install"
+msgstr "Tyhjennä levy ja asenna"
+
+#. TRANSLATORS: After a successful installation: go on using the live system instead of restarting.
+#: src/installerwindow.cpp
+msgid "Keep Trying"
+msgstr "Jatka kokeilua"
+
+#: src/installerwindow.cpp
+msgid "Close"
+msgstr "Sulje"
+
+#: src/installerwindow.cpp
+msgid "Restart Now"
+msgstr "Käynnistä uudelleen nyt"
+
+#: src/installerwindow.cpp
+msgid "Try Again"
+msgstr "Yritä uudelleen"
+
+#: src/pages.cpp
+msgid "Choose Your Language"
+msgstr "Valitse kieli"
+
+#: src/pages.cpp
+msgid "The installer and the installed system use this language."
+msgstr "Asennusohjelma ja asennettu järjestelmä käyttävät tätä kieltä."
+
+#: src/pages.cpp
+msgid "Welcome to Cutefish"
+msgstr "Tervetuloa Cutefishiin"
+
+#: src/pages.cpp
+msgid "Try Cutefish without changing your computer, or install it now."
+msgstr "Kokeile Cutefishiä muuttamatta tietokonettasi tai asenna se nyt."
+
+#: src/pages.cpp
+msgid "Choose a Disk"
+msgstr "Valitse levy"
+
+#: src/pages.cpp
+msgid "Cutefish uses the whole disk. Everything on it will be erased."
+msgstr "Cutefish käyttää koko levyn. Kaikki levyllä olevat tiedot poistetaan."
+
+#. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Too small, needs {size}"
+msgstr "Liian pieni, tarvitaan {size}"
+
+#: src/pages.cpp
+msgid "No disk was found to install on."
+msgstr "Asennukseen sopivaa levyä ei löytynyt."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "The disks cannot be listed: {error}"
+msgstr "Levyjä ei voi luetella: {error}"
+
+#: src/pages.cpp
+msgid "Create Your Account"
+msgstr "Luo käyttäjätili"
+
+#: src/pages.cpp
+msgid "This account can change settings and install software."
+msgstr "Tällä tilillä voi muuttaa asetuksia ja asentaa ohjelmistoja."
+
+#: src/pages.cpp
+msgid "Full name"
+msgstr "Koko nimi"
+
+#: src/pages.cpp
+msgid "User name"
+msgstr "Käyttäjänimi"
+
+#: src/pages.cpp
+msgid "Computer name"
+msgstr "Tietokoneen nimi"
+
+#: src/pages.cpp
+msgid "Password"
+msgstr "Salasana"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/pages.cpp
+msgid "Verify"
+msgstr "Vahvista"
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/pages.cpp
+msgid "Required"
+msgstr "Pakollinen"
+
+#: src/pages.cpp
+msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
+msgstr "Käyttäjänimi alkaa pienellä kirjaimella ja voi sisältää vain merkit a–z, 0–9, ”-” ja ”_”."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "“{name}” is taken by the system. Choose another user name."
+msgstr "Järjestelmä on varannut nimen ”{name}”. Valitse toinen käyttäjänimi."
+
+#: src/pages.cpp
+msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
+msgstr "Tietokoneen nimi voi sisältää vain kirjaimia, numeroita ja yhdysmerkkejä. Nimi ei voi alkaa tai päättyä yhdysmerkkiin."
+
+#: src/pages.cpp
+msgid "The passwords do not match."
+msgstr "Salasanat eivät täsmää."
+
+#: src/pages.cpp
+msgid "Choose Your Time Zone"
+msgstr "Valitse aikavyöhyke"
+
+#: src/pages.cpp
+msgid "The clock follows the time zone. You can change it later in Settings."
+msgstr "Kello noudattaa aikavyöhykettä. Voit muuttaa sitä myöhemmin asetuksissa."
+
+#: src/pages.cpp
+msgid "Search for a city or country"
+msgstr "Hae kaupunkia tai maata"
+
+#. TRANSLATORS: Where the cities found would be listed, when the search finds none.
+#: src/pages.cpp
+msgid "No Results"
+msgstr "Ei tuloksia"
+
+#: src/pages.cpp
+msgid "Ready to Install"
+msgstr "Valmis asennukseen"
+
+#: src/pages.cpp
+msgid "Check your choices. Go back to change any of them."
+msgstr "Tarkista valintasi. Palaa muuttamaan niitä tarvittaessa."
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Partitioned manually, {disk}"
+msgstr "Levy {disk} osioitu käsin"
+
+#: src/pages.cpp
+msgid "No existing partition is erased."
+msgstr "Olemassa olevia osioita ei tyhjennetä."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {disk} will be erased. This cannot be undone."
+msgstr "Kaikki levyllä {disk} olevat tiedot poistetaan. Tätä ei voi kumota."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted. This cannot be undone."
+msgstr "Kaikki levyn {disk} osiot poistetaan. Tätä ei voi kumota."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {partitions} will be erased. This cannot be undone."
+msgstr "Kaikki osioilla {partitions} olevat tiedot poistetaan. Tätä ei voi kumota."
+
+#: src/pages.cpp
+msgid "Installing Cutefish"
+msgstr "Asennetaan Cutefishiä"
+
+#: src/pages.cpp
+msgid "Keep the computer on until the installation is complete."
+msgstr "Pidä tietokone käynnissä, kunnes asennus on valmis."
+
+#: src/pages.cpp
+msgid "Preparing the disk…"
+msgstr "Valmistellaan levyä…"
+
+#: src/pages.cpp
+msgid "Copying the system…"
+msgstr "Kopioidaan järjestelmää…"
+
+#: src/pages.cpp
+msgid "Setting up your account and settings…"
+msgstr "Määritetään käyttäjätiliä ja asetuksia…"
+
+#: src/pages.cpp
+msgid "Installing the boot loader…"
+msgstr "Asennetaan käynnistyslatainta…"
+
+#: src/pages.cpp
+msgid "Finishing…"
+msgstr "Viimeistellään…"
+
+#: src/pages.cpp
+msgid "Cutefish Is Installed"
+msgstr "Cutefish on asennettu"
+
+#: src/pages.cpp
+msgid "Restart the computer and remove the installation medium to start using Cutefish."
+msgstr "Aloita Cutefishin käyttö käynnistämällä tietokone uudelleen ja poistamalla asennusmedia."
+
+#: src/pages.cpp
+msgid "The Installation Failed"
+msgstr "Asennus epäonnistui"
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Cutefish could not be installed. The details are in {path}."
+msgstr "Cutefishiä ei voitu asentaa. Lisätiedot ovat tiedostossa {path}."
+
+#. TRANSLATORS: What a partition is used for: nothing.
+#: src/partitionpage.cpp
+msgid "Not used"
+msgstr "Ei käytössä"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (system)"
+msgstr "{mount} (järjestelmä)"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/boot/efi".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (EFI system)"
+msgstr "{mount} (EFI-järjestelmä)"
+
+#. TRANSLATORS: What a partition is used for: swap space.
+#: src/partitionpage.cpp
+msgid "Swap"
+msgstr "Sivutus"
+
+#. TRANSLATORS: What a partition is used for: the boot loader on a computer without UEFI.
+#: src/partitionpage.cpp
+msgid "BIOS boot"
+msgstr "BIOS-käynnistys"
+
+#. TRANSLATORS: Marks a partition that exists and will be formatted.
+#: src/partitionpage.cpp
+msgid "Format"
+msgstr "Alusta"
+
+#: src/partitionpage.cpp
+msgid "Free space"
+msgstr "Vapaa tila"
+
+#: src/partitionpage.cpp
+msgid "New partition"
+msgstr "Uusi osio"
+
+#: src/partitionpage.cpp
+msgid "Size"
+msgstr "Koko"
+
+#: src/partitionpage.cpp
+msgid "Use as"
+msgstr "Käyttö"
+
+#: src/partitionpage.cpp
+msgid "File system"
+msgstr "Tiedostojärjestelmä"
+
+#: src/partitionpage.cpp
+msgid "Format this partition"
+msgstr "Alusta tämä osio"
+
+#: src/partitionpage.cpp
+msgid "Cancel"
+msgstr "Peruuta"
+
+#: src/partitionpage.cpp
+msgid "Add"
+msgstr "Lisää"
+
+#: src/partitionpage.cpp
+msgid "Save"
+msgstr "Tallenna"
+
+#: src/partitionpage.cpp
+msgid "Partition the Disk"
+msgstr "Osioi levy"
+
+#: src/partitionpage.cpp
+msgid "New Partition Table"
+msgstr "Uusi osiotaulu"
+
+#: src/partitionpage.cpp
+msgid "Add…"
+msgstr "Lisää…"
+
+#: src/partitionpage.cpp
+msgid "Edit…"
+msgstr "Muokkaa…"
+
+#: src/partitionpage.cpp
+msgid "Delete"
+msgstr "Poista"
+
+#. TRANSLATORS: "Partition" is the header of the column of partition names.
+#: src/partitionpage.cpp
+msgid "Partition"
+msgstr "Osio"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Nothing changes on {disk} until you install."
+msgstr "Levylle {disk} ei tehdä muutoksia ennen asennusta."
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "The partitions cannot be read: {error}"
+msgstr "Osioita ei voi lukea: {error}"
+
+#: src/partitionpage.cpp
+msgid "Create a new partition table?"
+msgstr "Luodaanko uusi osiotaulu?"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgstr "Kaikki levyn {disk} osiot poistetaan Cutefishin asennuksen yhteydessä."
+
+#: src/partitionpage.cpp
+msgid "Add Partition"
+msgstr "Lisää osio"
+
+#: src/partitionpage.cpp
+msgid "New Partition"
+msgstr "Uusi osio"
+
+#: data/cutefish-installer.desktop
+msgid "Install Cutefish on this computer"
+msgstr "Asenna Cutefish tähän tietokoneeseen"
+
+#: data/cutefish-installer.desktop
+msgid "Installer;Install;Setup;Disk;"
+msgstr "Asennusohjelma;Asenna;Asennus;Levy;"

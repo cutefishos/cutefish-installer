@@ -402,7 +402,7 @@ bool InstallJob::removeLivePackages()
         if (original && !writeFile(conf, plan::withoutInitramfsUpdates(*original)))
             return false;
 
-        std::vector<std::string> purge {"apt-get", "--yes", "purge"};
+        std::vector<std::string> purge {"apt-get", "--yes", "--autoremove", "purge"};
         purge.insert(purge.end(), installed.begin(), installed.end());
         const bool purged = chroot(purge);
         if (original && !writeFile(conf, *original))

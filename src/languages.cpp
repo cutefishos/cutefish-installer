@@ -36,6 +36,7 @@ const std::vector<InstallerLanguage>& installerLanguages()
                 {"id_ID", "id_ID.UTF-8", "id"},
                 {"ms_MY", "ms_MY.UTF-8", "ms"},
                 {"vi_VN", "vi_VN.UTF-8", "vi"},
+                {"hu_HU", "hu_HU.UTF-8", "hu"},
                 {"zh_Hans_CN", "zh_CN.UTF-8", "zh_Hans"},
                 {"zh_Hant_TW", "zh_TW.UTF-8", "zh_Hant"},
         };

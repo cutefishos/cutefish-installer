@@ -1,0 +1,462 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-14 10:00+0800\n"
+"PO-Revision-Date: 2026-11-14 10:00+0800\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: common/partitioning.cpp
+msgid "The disk has no partition table. Create one first."
+msgstr "A lemezen nincs partíciós tábla. Először hozzon létre egyet."
+
+#: common/partitioning.cpp
+msgid "A disk with an MBR partition table holds at most four partitions."
+msgstr "Az MBR partíciós táblával rendelkező lemez legfeljebb négy partíciót tartalmazhat."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{mount}” is not a mount point the system can use."
+msgstr "A(z) „{mount}” nem a rendszer által használható csatolási pont."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Two partitions are given “{mount}”."
+msgstr "Két partícióhoz is a(z) „{mount}” csatolási pont van megadva."
+
+#: common/partitioning.cpp
+msgid "Only a disk with a GPT partition table needs a BIOS boot partition."
+msgstr "Csak a GPT partíciós táblával rendelkező lemezhez szükséges BIOS rendszerindító partíció."
+
+#: common/partitioning.cpp
+msgid "Only a new partition, or one made for it, can be the BIOS boot partition."
+msgstr "Csak új vagy kifejezetten erre létrehozott partíció lehet BIOS rendszerindító partíció."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” must be formatted."
+msgstr "A(z) „{mount}” csatolási ponthoz tartozó partíciót formázni kell."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{type}” cannot be used for “{mount}”."
+msgstr "A(z) „{type}” nem használható a(z) „{mount}” csatolási ponthoz."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds no file system; format it to use it there."
+msgstr "A(z) „{mount}” csatolási ponthoz tartozó partíción nincs fájlrendszer; formázza meg a használatához."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds “{type}”; format it to use it there."
+msgstr "A(z) „{mount}” csatolási ponthoz tartozó partíción „{type}” található; formázza meg a használatához."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose a partition for the system: give one the mount point “{mount}”."
+msgstr "Válasszon egy partíciót a rendszernek: adja meg neki a(z) „{mount}” csatolási pontot."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” needs at least {size} GB."
+msgstr "A(z) „{mount}” csatolási ponthoz tartozó partíciónak legalább {size} GB méretűnek kell lennie."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose an EFI system partition: give one the mount point “{mount}”."
+msgstr "Válasszon egy EFI rendszerpartíciót: adja meg neki a(z) „{mount}” csatolási pontot."
+
+#: common/partitioning.cpp
+msgid "The EFI system partition needs at least 32 MB."
+msgstr "Az EFI rendszerpartíciónak legalább 32 MB méretűnek kell lennie."
+
+#: common/partitioning.cpp
+msgid "Add a 1 MB partition used as BIOS boot, for the boot loader."
+msgstr "Hozzon létre egy 1 MB-os, BIOS rendszerindítóként használt partíciót a rendszerbetöltő számára."
+
+#: src/backend.cpp
+msgid "The installer service stopped unexpectedly."
+msgstr "A telepítő szolgáltatás váratlanul leállt."
+
+#: src/backend.cpp
+msgid "The system bus cannot be reached."
+msgstr "A rendszerbusz nem érhető el."
+
+#: src/backend.cpp
+msgid "The disks cannot be listed."
+msgstr "A lemezek nem listázhatók."
+
+#: src/backend.cpp
+msgid "The file systems cannot be listed."
+msgstr "A fájlrendszerek nem listázhatók."
+
+#: src/backend.cpp
+msgid "The partitions cannot be read."
+msgstr "A partíciók nem olvashatók."
+
+#: src/installerwindow.cpp data/cutefish-installer.desktop
+#: data/cutefish-installer-autostart.desktop
+msgid "Install Cutefish"
+msgstr "Cutefish telepítése"
+
+#: src/installerwindow.cpp
+msgid "Continue"
+msgstr "Folytatás"
+
+#: src/installerwindow.cpp
+msgid "Back"
+msgstr "Vissza"
+
+#: src/installerwindow.cpp
+msgid "Try Cutefish"
+msgstr "A Cutefish kipróbálása"
+
+#. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
+#: src/installerwindow.cpp
+msgid "Partition Manually"
+msgstr "Kézi partícionálás"
+
+#: src/installerwindow.cpp
+msgid "Install"
+msgstr "Telepítés"
+
+#: src/installerwindow.cpp
+msgid "Erase Disk and Install"
+msgstr "Lemez törlése és telepítés"
+
+#. TRANSLATORS: After a successful installation: go on using the live system instead of restarting.
+#: src/installerwindow.cpp
+msgid "Keep Trying"
+msgstr "Kipróbálás folytatása"
+
+#: src/installerwindow.cpp
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/installerwindow.cpp
+msgid "Restart Now"
+msgstr "Újraindítás most"
+
+#: src/installerwindow.cpp
+msgid "Try Again"
+msgstr "Próbálja újra"
+
+#: src/pages.cpp
+msgid "Choose Your Language"
+msgstr "Válassza ki a nyelvet"
+
+#: src/pages.cpp
+msgid "The installer and the installed system use this language."
+msgstr "A telepítő és a telepített rendszer is ezt a nyelvet használja."
+
+#: src/pages.cpp
+msgid "Welcome to Cutefish"
+msgstr "Üdvözli a Cutefish"
+
+#: src/pages.cpp
+msgid "Try Cutefish without changing your computer, or install it now."
+msgstr "Próbálja ki a Cutefish rendszert a számítógép módosítása nélkül, vagy telepítse most."
+
+#: src/pages.cpp
+msgid "Choose a Disk"
+msgstr "Válasszon egy lemezt"
+
+#: src/pages.cpp
+msgid "Cutefish uses the whole disk. Everything on it will be erased."
+msgstr "A Cutefish a teljes lemezt használja. Minden rajta lévő adat törlődik."
+
+#. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Too small, needs {size}"
+msgstr "Túl kicsi, legalább {size} szükséges"
+
+#: src/pages.cpp
+msgid "No disk was found to install on."
+msgstr "Nem található lemez a telepítéshez."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "The disks cannot be listed: {error}"
+msgstr "A lemezek nem listázhatók: {error}"
+
+#: src/pages.cpp
+msgid "Create Your Account"
+msgstr "Hozza létre a fiókját"
+
+#: src/pages.cpp
+msgid "This account can change settings and install software."
+msgstr "Ez a fiók módosíthatja a beállításokat és telepíthet szoftvereket."
+
+#: src/pages.cpp
+msgid "Full name"
+msgstr "Teljes név"
+
+#: src/pages.cpp
+msgid "User name"
+msgstr "Felhasználónév"
+
+#: src/pages.cpp
+msgid "Computer name"
+msgstr "Számítógép neve"
+
+#: src/pages.cpp
+msgid "Password"
+msgstr "Jelszó"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/pages.cpp
+msgid "Verify"
+msgstr "Megerősítés"
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/pages.cpp
+msgid "Required"
+msgstr "Kötelező"
+
+#: src/pages.cpp
+msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
+msgstr "A felhasználónév kisbetűvel kezdődik, és csak az a–z, 0–9, „-” és „_” karaktereket tartalmazhatja."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "“{name}” is taken by the system. Choose another user name."
+msgstr "A(z) „{name}” nevet a rendszer használja. Válasszon másik felhasználónevet."
+
+#: src/pages.cpp
+msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
+msgstr "A számítógép neve csak betűket, számjegyeket és kötőjeleket tartalmazhat, és nem kezdődhet vagy végződhet kötőjellel."
+
+#: src/pages.cpp
+msgid "The passwords do not match."
+msgstr "A jelszavak nem egyeznek."
+
+#: src/pages.cpp
+msgid "Choose Your Time Zone"
+msgstr "Válassza ki az időzónát"
+
+#: src/pages.cpp
+msgid "The clock follows the time zone. You can change it later in Settings."
+msgstr "Az óra az időzónát követi. Később a Beállításokban módosíthatja."
+
+#: src/pages.cpp
+msgid "Search for a city or country"
+msgstr "Város vagy ország keresése"
+
+#. TRANSLATORS: Where the cities found would be listed, when the search finds none.
+#: src/pages.cpp
+msgid "No Results"
+msgstr "Nincs találat"
+
+#: src/pages.cpp
+msgid "Ready to Install"
+msgstr "Készen áll a telepítésre"
+
+#: src/pages.cpp
+msgid "Check your choices. Go back to change any of them."
+msgstr "Ellenőrizze a választásait. Bármelyik módosításához lépjen vissza."
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Partitioned manually, {disk}"
+msgstr "Kézzel partícionálva, {disk}"
+
+#: src/pages.cpp
+msgid "No existing partition is erased."
+msgstr "Egyetlen meglévő partíció sem törlődik."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {disk} will be erased. This cannot be undone."
+msgstr "Minden adat törlődik a következő lemezről: {disk}. Ez nem vonható vissza."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted. This cannot be undone."
+msgstr "Minden partíció törlődik a következő lemezről: {disk}. Ez nem vonható vissza."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {partitions} will be erased. This cannot be undone."
+msgstr "Minden adat törlődik a következő partíciókról: {partitions}. Ez nem vonható vissza."
+
+#: src/pages.cpp
+msgid "Installing Cutefish"
+msgstr "A Cutefish telepítése"
+
+#: src/pages.cpp
+msgid "Keep the computer on until the installation is complete."
+msgstr "Tartsa bekapcsolva a számítógépet a telepítés befejezéséig."
+
+#: src/pages.cpp
+msgid "Preparing the disk…"
+msgstr "A lemez előkészítése…"
+
+#: src/pages.cpp
+msgid "Copying the system…"
+msgstr "A rendszer másolása…"
+
+#: src/pages.cpp
+msgid "Setting up your account and settings…"
+msgstr "Fiók és beállítások konfigurálása…"
+
+#: src/pages.cpp
+msgid "Installing the boot loader…"
+msgstr "A rendszerbetöltő telepítése…"
+
+#: src/pages.cpp
+msgid "Finishing…"
+msgstr "Befejezés…"
+
+#: src/pages.cpp
+msgid "Cutefish Is Installed"
+msgstr "A Cutefish telepítve lett"
+
+#: src/pages.cpp
+msgid "Restart the computer and remove the installation medium to start using Cutefish."
+msgstr "Indítsa újra a számítógépet, és távolítsa el a telepítő adathordozót a Cutefish használatának megkezdéséhez."
+
+#: src/pages.cpp
+msgid "The Installation Failed"
+msgstr "A telepítés sikertelen"
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Cutefish could not be installed. The details are in {path}."
+msgstr "A Cutefish telepítése nem sikerült. A részletek itt találhatók: {path}."
+
+#. TRANSLATORS: What a partition is used for: nothing.
+#: src/partitionpage.cpp
+msgid "Not used"
+msgstr "Nincs használatban"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (system)"
+msgstr "{mount} (rendszer)"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/boot/efi".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (EFI system)"
+msgstr "{mount} (EFI rendszer)"
+
+#. TRANSLATORS: What a partition is used for: swap space.
+#: src/partitionpage.cpp
+msgid "Swap"
+msgstr "Cserehely"
+
+#. TRANSLATORS: What a partition is used for: the boot loader on a computer without UEFI.
+#: src/partitionpage.cpp
+msgid "BIOS boot"
+msgstr "BIOS rendszerindító"
+
+#. TRANSLATORS: Marks a partition that exists and will be formatted.
+#: src/partitionpage.cpp
+msgid "Format"
+msgstr "Formázás"
+
+#: src/partitionpage.cpp
+msgid "Free space"
+msgstr "Szabad hely"
+
+#: src/partitionpage.cpp
+msgid "New partition"
+msgstr "Új partíció"
+
+#: src/partitionpage.cpp
+msgid "Size"
+msgstr "Méret"
+
+#: src/partitionpage.cpp
+msgid "Use as"
+msgstr "Használat"
+
+#: src/partitionpage.cpp
+msgid "File system"
+msgstr "Fájlrendszer"
+
+#: src/partitionpage.cpp
+msgid "Format this partition"
+msgstr "Partíció formázása"
+
+#: src/partitionpage.cpp
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/partitionpage.cpp
+msgid "Add"
+msgstr "Hozzáadás"
+
+#: src/partitionpage.cpp
+msgid "Save"
+msgstr "Mentés"
+
+#: src/partitionpage.cpp
+msgid "Partition the Disk"
+msgstr "Lemez partícionálása"
+
+#: src/partitionpage.cpp
+msgid "New Partition Table"
+msgstr "Új partíciós tábla"
+
+#: src/partitionpage.cpp
+msgid "Add…"
+msgstr "Hozzáadás…"
+
+#: src/partitionpage.cpp
+msgid "Edit…"
+msgstr "Szerkesztés…"
+
+#: src/partitionpage.cpp
+msgid "Delete"
+msgstr "Törlés"
+
+#. TRANSLATORS: "Partition" is the header of the column of partition names.
+#: src/partitionpage.cpp
+msgid "Partition"
+msgstr "Partíció"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Nothing changes on {disk} until you install."
+msgstr "Semmi sem változik a következő lemezen a telepítés elindításáig: {disk}."
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "The partitions cannot be read: {error}"
+msgstr "A partíciók nem olvashatók: {error}"
+
+#: src/partitionpage.cpp
+msgid "Create a new partition table?"
+msgstr "Létrehoz egy új partíciós táblát?"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgstr "A Cutefish telepítésekor minden partíció törlődik a következő lemezről: {disk}."
+
+#: src/partitionpage.cpp
+msgid "Add Partition"
+msgstr "Partíció hozzáadása"
+
+#: src/partitionpage.cpp
+msgid "New Partition"
+msgstr "Új partíció"
+
+#: data/cutefish-installer.desktop
+msgid "Install Cutefish on this computer"
+msgstr "A Cutefish telepítése erre a számítógépre"
+
+#: data/cutefish-installer.desktop
+msgid "Installer;Install;Setup;Disk;"
+msgstr "telepítő;telepítés;beállítás;lemez;"

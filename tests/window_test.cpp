@@ -111,4 +111,9 @@ TEST(InstallerWindow, languages)
     window.window().grab();
     ui::TestInput::click(window.window(), back);
     EXPECT_EQ(window.step(), InstallerWindow::Step::Disk);
+
+    EXPECT_TRUE(window.timeZonePage()->selectById("Europe/Budapest"));
+    ASSERT_TRUE(window.timeZonePage()->selectedZone());
+    EXPECT_EQ(window.timeZonePage()->selectedZone()->id, "Europe/Budapest");
+    EXPECT_FALSE(window.timeZonePage()->selectById("Invalid/Zone"));
 }

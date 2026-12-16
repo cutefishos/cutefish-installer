@@ -44,6 +44,9 @@ std::string defaultLocale(std::string_view defaultLocaleFile, const std::string&
 // /etc/locale.gen with the locale's line in UTF-8 enabled, added when it is
 // missing.
 std::string localeGen(std::string_view localeGenFile, const std::string& locale);
+// /etc/default/keyboard with XKBLAYOUT set to the layout and XKBVARIANT
+// cleared, added when missing.
+std::string keyboardConfig(std::string_view keyboardFile, const std::string& layout);
 
 // AccountsService's file for an account whose picture is the icon.
 std::string accountsServiceUser(const std::string& icon);

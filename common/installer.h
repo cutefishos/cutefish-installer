@@ -35,6 +35,9 @@ struct Options
     // The locale the installed system starts in, such as "de_DE.UTF-8";
     // empty keeps the live system's.
     std::string language;
+    // The XKB keyboard layout for the installed system, such as "hu";
+    // empty keeps the live system's.
+    std::string keyboardLayout;
     // The file name of the preset the account's picture is; empty leaves the
     // choice to the service.
     std::string picture;

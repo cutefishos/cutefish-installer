@@ -84,6 +84,19 @@ TEST(Installer, languageOption)
     EXPECT_FALSE(optionsFromMap(map));
 }
 
+TEST(Installer, keyboardLayoutOption)
+{
+    Options options {"/dev/sda", "Reion Wong", "reion", "secret", "reion-pc", "Europe/Budapest"};
+    EXPECT_FALSE(toMap(options).contains("keyboardLayout"));
+    EXPECT_EQ(optionsFromMap(toMap(options))->keyboardLayout, "");
+
+    options.keyboardLayout = "hu";
+    cutefish::base::dbus::VariantMap map = toMap(options);
+    EXPECT_EQ(optionsFromMap(map)->keyboardLayout, "hu");
+    map["keyboardLayout"] = cutefish::base::dbus::Variant(true);
+    EXPECT_FALSE(optionsFromMap(map));
+}
+
 TEST(Installer, pictureOption)
 {
     Options options {"/dev/sda", "Reion Wong", "reion", "secret", "reion-pc", "Asia/Singapore"};

@@ -97,6 +97,12 @@ InstallerWindow::InstallerWindow(Backend& backend)
     m_root = root.get();
     m_language = m_root->pages->addChild<LanguagePage>();
     buildPages();
+    if (const TimeZone* zone = m_timeZone->selectedZone())
+        m_initialTimeZone = zone->id;
+    if (const LanguageDefaults defaults = languageDefaults(m_language->selectedLanguage().code);
+        !defaults.timeZone.empty()) {
+        m_timeZone->selectById(defaults.timeZone);
+    }
     m_window.setContentView(std::move(root));
 
     m_root->primary->onClicked = [this] { primaryClicked(); };
@@ -142,7 +148,11 @@ void InstallerWindow::buildPages()
     m_partition->onChanged = [this] { updateButtons(); };
     m_account->onChanged = [this] { updateButtons(); };
     m_account->onAccepted = [this] { primaryClicked(); };
-    m_timeZone->onSelectionChanged = [this] { updateButtons(); };
+    m_timeZone->onSelectionChanged = [this] {
+        if (m_step == Step::TimeZone)
+            m_customTimeZone = true;
+        updateButtons();
+    };
 }
 
 void InstallerWindow::retranslate()
@@ -182,15 +192,29 @@ void InstallerWindow::retranslate()
 
 void InstallerWindow::languageChosen()
 {
+    const std::string& code = m_language->selectedLanguage().code;
+    const LanguageDefaults defaults = languageDefaults(code);
+    if (!m_customTimeZone) {
+        const std::string& zone = defaults.timeZone.empty() ? m_initialTimeZone : defaults.timeZone;
+        if (!zone.empty())
+            m_timeZone->selectById(zone);
+    }
+
     // cutefish-services switches the whole session, this program included,
     // whose languageChanged then calls retranslate(); quietly, as nothing
     // here needs a restart.
     dbus::Connection* bus = Application::instance()->sessionBus();
     const dbus::Proxy service(bus, "org.cutefish.Services", "/org/cutefish/Services/Language",
                               "org.cutefish.Services.Language");
-    const std::vector<std::string> languages {m_language->selectedLanguage().code};
+    const std::vector<std::string> languages {code};
     if (!bus || !service.send("setPreferredLanguagesQuietly", languages))
         CF_WARNING(kLog) << "cutefish-installer: cannot ask the session to change the language";
+    if (bus && !service.send("setRegion", defaults.region))
+        CF_WARNING(kLog) << "cutefish-installer: cannot ask the session to change the region";
+
+    const dbus::Proxy keyboard(bus, "org.cutefish.Keyboard1", "/org/cutefish/Keyboard1", "org.cutefish.Keyboard1");
+    if (bus && !keyboard.send("setLayout", defaults.keyboardLayout))
+        CF_WARNING(kLog) << "cutefish-installer: cannot ask the compositor to change the keyboard layout";
 }
 
 void InstallerWindow::activate()
@@ -470,6 +494,7 @@ void InstallerWindow::install()
     m_account->fill(options);
     options.timeZone = m_timeZone->selectedZone()->id;
     options.language = m_language->selectedLanguage().locale;
+    options.keyboardLayout = languageDefaults(m_language->selectedLanguage().code).keyboardLayout;
 
     m_progress->setProgress(installer::kStagePrepare, 0);
     go(Step::Progress);

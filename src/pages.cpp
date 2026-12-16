@@ -808,6 +808,17 @@ const TimeZone* TimeZonePage::selectedZone() const
     return m_selected >= 0 ? &m_zones[size_t(m_selected)] : nullptr;
 }
 
+bool TimeZonePage::selectById(const std::string& id)
+{
+    for (size_t i = 0; i < m_zones.size(); ++i) {
+        if (m_zones[i].id == id) {
+            select(int(i));
+            return true;
+        }
+    }
+    return false;
+}
+
 void TimeZonePage::scrollToSelection()
 {
     const auto found = std::find(m_shown.begin(), m_shown.end(), size_t(std::max(m_selected, 0)));
@@ -826,7 +837,10 @@ void TimeZonePage::setQuery(const std::string& query)
 
 void TimeZonePage::takeStateFrom(const TimeZonePage& other)
 {
-    select(other.m_selected);
+    if (const TimeZone* zone = other.selectedZone())
+        selectById(zone->id);
+    else
+        select(other.m_selected);
     setQuery(other.m_search->text());
 }
 

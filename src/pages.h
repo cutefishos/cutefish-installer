@@ -163,6 +163,7 @@ public:
 
     // Null while none is chosen.
     const TimeZone* selectedZone() const;
+    bool selectById(const std::string& id);
     void scrollToSelection();
     // What the search field holds.
     void setQuery(const std::string& query);

@@ -47,6 +47,8 @@ public:
     // Sets the system below the root to start in the locale, once locale-gen
     // has made it.
     static bool writeLanguage(const std::string& root, const std::string& locale);
+    // Sets the system keyboard layout below the root.
+    static bool writeKeyboard(const std::string& root, const std::string& layout);
 
 private:
     bool install();

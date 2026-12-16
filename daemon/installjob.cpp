@@ -301,6 +301,8 @@ bool InstallJob::configure()
     }
     if (!m_options.language.empty() && !writeLanguage(m_paths.target, m_options.language))
         return fail("Cannot set the language to " + m_options.language + '.');
+    if (!m_options.keyboardLayout.empty() && !writeKeyboard(m_paths.target, m_options.keyboardLayout))
+        return fail("Cannot set the keyboard layout to " + m_options.keyboardLayout + '.');
     if (fs::exists(inTarget("/usr/sbin/locale-gen")) && !chroot({"locale-gen"}))
         return false;
 
@@ -333,6 +335,17 @@ bool InstallJob::writeLanguage(const std::string& root, const std::string& local
         return false;
     ::chmod(defaultLocale.c_str(), 0644);
     ::chmod(localeGen.c_str(), 0644);
+    return true;
+}
+
+bool InstallJob::writeKeyboard(const std::string& root, const std::string& layout)
+{
+    std::error_code error;
+    fs::create_directories(root + "/etc/default", error);
+    const std::string keyboardFile = root + "/etc/default/keyboard";
+    if (!file::writeAtomically(keyboardFile, plan::keyboardConfig(file::read(keyboardFile).value_or(""), layout)))
+        return false;
+    ::chmod(keyboardFile.c_str(), 0644);
     return true;
 }
 

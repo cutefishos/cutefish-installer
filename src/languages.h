@@ -18,8 +18,19 @@ struct InstallerLanguage
     std::string name;
 };
 
+// Regional, time zone and keyboard defaults tied to an installer language.
+struct LanguageDefaults
+{
+    std::string region;
+    std::string timeZone;
+    std::string keyboardLayout;
+};
+
 // English first, then the languages the installer is translated to.
 const std::vector<InstallerLanguage>& installerLanguages();
+
+// Default region, time zone and keyboard layout for a language code.
+LanguageDefaults languageDefaults(std::string_view code);
 
 // The index in installerLanguages() for a language code such as "de_AT",
 // "zh_HK" or "zh_Hant_TW": the same language, Brazilian Portuguese for any

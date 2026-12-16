@@ -92,3 +92,16 @@ TEST(Languages, sessionLanguage)
     EXPECT_EQ(sessionLanguage(config), "zh_Hant_TW");
     std::filesystem::remove_all(directory);
 }
+
+TEST(Languages, defaultsForHungarian)
+{
+    const LanguageDefaults hu = languageDefaults("hu_HU");
+    EXPECT_EQ(hu.region, "HU");
+    EXPECT_EQ(hu.timeZone, "Europe/Budapest");
+    EXPECT_EQ(hu.keyboardLayout, "hu");
+
+    const LanguageDefaults en = languageDefaults("en_US");
+    EXPECT_TRUE(en.region.empty());
+    EXPECT_TRUE(en.timeZone.empty());
+    EXPECT_TRUE(en.keyboardLayout.empty());
+}

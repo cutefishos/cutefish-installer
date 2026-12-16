@@ -75,6 +75,13 @@ size_t installerLanguageFor(std::string_view code)
     return 0;
 }
 
+LanguageDefaults languageDefaults(std::string_view code)
+{
+    if (code == "hu_HU")
+        return {"HU", "Europe/Budapest", "hu"};
+    return {};
+}
+
 std::string sessionLanguage(const std::string& servicesConfig)
 {
     const cutefish::base::Settings settings(servicesConfig);

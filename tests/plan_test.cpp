@@ -162,3 +162,23 @@ TEST(Plan, writeLanguage)
               "en_US.UTF-8 UTF-8\nko_KR.UTF-8 UTF-8\nfr_FR.UTF-8 UTF-8\n");
     std::filesystem::remove_all(root);
 }
+
+TEST(Plan, keyboardConfigAndWrite)
+{
+    namespace file = cutefish::base::file;
+    EXPECT_EQ(plan::keyboardConfig("", "hu"),
+              "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"hu\"\nXKBVARIANT=\"\"\n");
+    EXPECT_EQ(plan::keyboardConfig("XKBMODEL=\"pc105\"\nXKBLAYOUT=\"us\"\nXKBVARIANT=\"intl\"\nXKBOPTIONS=\"\"\n",
+                                   "hu"),
+              "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"hu\"\nXKBVARIANT=\"\"\nXKBOPTIONS=\"\"\n");
+
+    const std::filesystem::path root = std::filesystem::temp_directory_path()
+            / ("installer-keyboard-" + std::to_string(::getpid()));
+    std::filesystem::create_directories(root / "etc/default");
+    ASSERT_TRUE(file::writeAtomically((root / "etc/default/keyboard").string(),
+                                      "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"us\"\n"));
+    ASSERT_TRUE(InstallJob::writeKeyboard(root.string(), "hu"));
+    EXPECT_EQ(file::read((root / "etc/default/keyboard").string()),
+              "XKBMODEL=\"pc105\"\nXKBLAYOUT=\"hu\"\nXKBVARIANT=\"\"\n");
+    std::filesystem::remove_all(root);
+}

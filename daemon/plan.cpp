@@ -111,6 +111,41 @@ std::string localeGen(std::string_view localeGenFile, const std::string& locale)
     return text;
 }
 
+std::string keyboardConfig(std::string_view keyboardFile, const std::string& layout)
+{
+    std::string_view body = keyboardFile;
+    if (body.ends_with('\n'))
+        body.remove_suffix(1);
+    std::string text;
+    bool hasLayout = false;
+    bool hasVariant = false;
+    for (const std::string& line : body.empty() ? std::vector<std::string>() : strings::split(body, '\n')) {
+        const std::string_view trimmed = strings::trimmed(line);
+        if (trimmed.starts_with("XKBLAYOUT=")) {
+            if (!hasLayout) {
+                text += "XKBLAYOUT=\"" + layout + "\"\n";
+                hasLayout = true;
+            }
+            continue;
+        }
+        if (trimmed.starts_with("XKBVARIANT=")) {
+            if (!hasVariant) {
+                text += "XKBVARIANT=\"\"\n";
+                hasVariant = true;
+            }
+            continue;
+        }
+        text += line + '\n';
+    }
+    if (text.empty())
+        text = "XKBMODEL=\"pc105\"\n";
+    if (!hasLayout)
+        text += "XKBLAYOUT=\"" + layout + "\"\n";
+    if (!hasVariant)
+        text += "XKBVARIANT=\"\"\n";
+    return text;
+}
+
 std::string accountsServiceUser(const std::string& icon)
 {
     return "[User]\n"

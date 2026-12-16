@@ -99,6 +99,8 @@ private:
     Step m_step = Step::Language;
     // The partitions are chosen by hand instead of erasing the disk.
     bool m_manual = false;
+    bool m_customTimeZone = false;
+    std::string m_initialTimeZone;
     std::unique_ptr<cutefish::ui::Animation> m_transition;
     Page* m_leaving = nullptr;
     bool m_succeeded = false;

@@ -30,6 +30,8 @@ dbus::VariantMap toMap(const Options& options)
     };
     if (!options.language.empty())
         map["language"] = dbus::Variant(options.language);
+    if (!options.keyboardLayout.empty())
+        map["keyboardLayout"] = dbus::Variant(options.keyboardLayout);
     if (!options.picture.empty())
         map["picture"] = dbus::Variant(options.picture);
     if (!options.partitioning.empty())
@@ -61,6 +63,12 @@ std::optional<Options> optionsFromMap(const dbus::VariantMap& map)
         if (!language)
             return std::nullopt;
         options.language = *language;
+    }
+    if (const auto found = map.find("keyboardLayout"); found != map.end()) {
+        const std::optional<std::string> keyboardLayout = found->second.get<std::string>();
+        if (!keyboardLayout)
+            return std::nullopt;
+        options.keyboardLayout = *keyboardLayout;
     }
     if (const auto found = map.find("picture"); found != map.end()) {
         const std::optional<std::string> picture = found->second.get<std::string>();

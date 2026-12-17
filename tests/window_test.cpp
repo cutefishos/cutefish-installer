@@ -89,26 +89,78 @@ TEST(InstallerWindow, languages)
     item.setText("Ada", "ada · " + std::string(60, 'm') + "-pc");
     EXPECT_GT(item.heightForWidth(kContentWidth), SummaryItem::kHeight);
 
-    // The button at the left of the disk page leads to the partitions, and
-    // the way back from the account returns there.
+    // Continue on the disk page opens the install mode page.
     window.showStep(InstallerWindow::Step::Disk);
     window.window().grab();
-    const ui::PointF other {kWindowMargin + 20, kWindowHeight - kWindowMargin - kButtonHeight / 2};
-    const ui::PointF back {kWindowWidth - kWindowMargin - 112 - 12 - 20, other.y};
-    const ui::PointF primary {kWindowWidth - kWindowMargin - 20, other.y};
-    ui::TestInput::click(window.window(), other);
-    EXPECT_EQ(window.step(), InstallerWindow::Step::Partition);
-    window.showStep(InstallerWindow::Step::Account);
-    window.window().grab();
-    ui::TestInput::click(window.window(), back);
-    EXPECT_EQ(window.step(), InstallerWindow::Step::Partition);
-    // Continue on the disk page erases the disk instead.
-    window.showStep(InstallerWindow::Step::Disk);
+    const double buttonY = kWindowHeight - kWindowMargin - kButtonHeight / 2;
+    const ui::PointF back {kWindowWidth - kWindowMargin - 112 - 12 - 20, buttonY};
+    const ui::PointF primary {kWindowWidth - kWindowMargin - 20, buttonY};
+    ui::TestInput::click(window.window(), primary);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Mode);
+
+    // Manual mode goes to the partition page, and Back from Account returns there.
+    installer::DiskLayout multi;
+    multi.disk = "/dev/sdb";
+    multi.size = 128'000'000'000;
+    multi.table = "gpt";
+    multi.partitions = {
+            {1, "/dev/sdb1", installer::kMiB, 100 * installer::kMiB,
+             "c12a7328-f81f-11d2-ba4b-00a0c93ec93b", "vfat", "EFI"},
+            {2, "/dev/sdb2", 21'000'000'000, 20'000'000'000,
+             "ebd0a0a2-b9e5-4433-87c0-68b6b72699c7", "ntfs", "Windows"},
+    };
+    window.modePage()->setLayout(multi, {"ext4", "vfat"});
+    // Largest free region is pre-selected in FreeSpace mode.
+    EXPECT_EQ(window.modePage()->selectedMode(), InstallMode::FreeSpace);
+    const uint64_t largestSize = window.modePage()->selectedFreeSpaceSize();
+    ASSERT_TRUE(window.modePage()->selectedPlan());
+    EXPECT_TRUE(window.modePage()->selectedPlan()->erasedPartitions().empty());
+
+    // Selecting the first free region updates the chosen plan and survives retranslation.
+    window.modePage()->selectRegion(0);
+    const uint64_t firstRegionSize = window.modePage()->selectedFreeSpaceSize();
+    EXPECT_LT(firstRegionSize, largestSize);
+    app.setLanguageEnvironment({{"LANGUAGE", "de"}});
+    EXPECT_EQ(window.modePage()->selectedMode(), InstallMode::FreeSpace);
+    EXPECT_EQ(window.modePage()->selectedFreeSpaceSize(), firstRegionSize);
+    app.setLanguageEnvironment({{"LANGUAGE", ""}});
+
+    // Summary in FreeSpace mode is non-destructive.
+    window.summaryPage()->setSummary(options, *window.diskPage()->selectedDisk(), *window.timeZonePage()->selectedZone(),
+                                     window.modePage()->selectedPlan(), InstallMode::FreeSpace,
+                                     window.modePage()->selectedFreeSpaceSize());
+    EXPECT_FALSE(window.summaryPage()->erases());
+
+    // FreeSpace mode goes to Account, and Back from Account returns to Mode.
+    window.showStep(InstallerWindow::Step::Mode);
     window.window().grab();
     ui::TestInput::click(window.window(), primary);
     EXPECT_EQ(window.step(), InstallerWindow::Step::Account);
     window.showStep(InstallerWindow::Step::Account);
     window.window().grab();
     ui::TestInput::click(window.window(), back);
-    EXPECT_EQ(window.step(), InstallerWindow::Step::Disk);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Mode);
+
+    // Manual mode goes to Partition, and Back from Account returns to Partition.
+    // Re-inject layout because clicking Back to Mode invoked Backend(nullptr)::loadLayout.
+    window.modePage()->setLayout(multi, {"ext4", "vfat"});
+    window.modePage()->selectMode(InstallMode::Manual);
+    window.showStep(InstallerWindow::Step::Mode);
+    window.window().grab();
+    ui::TestInput::click(window.window(), primary);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Partition);
+    window.showStep(InstallerWindow::Step::Account);
+    window.window().grab();
+    ui::TestInput::click(window.window(), back);
+    EXPECT_EQ(window.step(), InstallerWindow::Step::Partition);
+
+    // A disk with no usable free space defaults to EraseDisk and rejects FreeSpace.
+    installer::DiskLayout blank;
+    blank.disk = "/dev/sdb";
+    blank.size = 128'000'000'000;
+    window.modePage()->setLayout(blank, {"ext4", "vfat"});
+    EXPECT_EQ(window.modePage()->selectedMode(), InstallMode::EraseDisk);
+    window.modePage()->selectMode(InstallMode::FreeSpace);
+    EXPECT_EQ(window.modePage()->selectedMode(), InstallMode::EraseDisk);
+    EXPECT_EQ(window.modePage()->selectedPlan(), nullptr);
 }

@@ -15,6 +15,7 @@
 
 namespace cutefish::ui {
 class Icon;
+class ListView;
 class ThemeIcon;
 }
 
@@ -239,6 +240,9 @@ private:
     cutefish::ui::Label* m_subtitle;
     cutefish::ui::View* m_content;
 };
+
+// A card's list of rows to choose from, as tall as each row.
+cutefish::ui::ListView* addChoiceList(Card* card, double rowHeight);
 
 // "476.9 GB", in powers of ten as disks are sold; a line never breaks before
 // the unit.

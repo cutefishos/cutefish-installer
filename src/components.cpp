@@ -6,6 +6,7 @@
 #include "ui/cell_layout.h"
 #include "ui/color_provider.h"
 #include "ui/icon.h"
+#include "ui/list_view.h"
 #include "ui/painter.h"
 #include "ui/theme.h"
 
@@ -533,6 +534,21 @@ void Page::layout()
         y += std::max(0.0, rounding::centeredStart(bottom - y, contentHeight));
     m_content->setGeometry({rounding::centeredStart(width, contentWidth), y, contentWidth, contentHeight});
     layoutContent();
+}
+
+ListView* addChoiceList(Card* card, double rowHeight)
+{
+    card->setClipsChildren(true);
+    card->setChildClipRadius(kCardRadius);
+    ListView* list = card->addChild<ListView>();
+    list->setCornerRadius(kCardRadius);
+    list->setRowHeight(rowHeight);
+    list->createItem = [card] {
+        auto row = std::make_unique<ChoiceRow>();
+        row->setCard(card);
+        return row;
+    };
+    return list;
 }
 
 std::string formatSize(uint64_t bytes)

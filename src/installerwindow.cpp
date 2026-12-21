@@ -128,9 +128,11 @@ InstallerWindow::~InstallerWindow() = default;
 void InstallerWindow::buildPages()
 {
     View* pages = m_root->pages;
+    const bool uefi = std::filesystem::exists("/sys/firmware/efi");
     m_welcome = pages->addChild<WelcomePage>();
     m_disk = pages->addChild<DiskPage>();
-    m_partition = pages->addChild<PartitionPage>(std::filesystem::exists("/sys/firmware/efi"));
+    m_modePage = pages->addChild<InstallModePage>(uefi);
+    m_partition = pages->addChild<PartitionPage>(uefi);
     m_partition->setWindow(&m_window);
     m_account = pages->addChild<AccountPage>();
     m_timeZone = pages->addChild<TimeZonePage>();
@@ -139,6 +141,7 @@ void InstallerWindow::buildPages()
     m_result = pages->addChild<ResultPage>();
 
     m_disk->onSelectionChanged = [this] { updateButtons(); };
+    m_modePage->onChanged = [this] { updateButtons(); };
     m_partition->onChanged = [this] { updateButtons(); };
     m_account->onChanged = [this] { updateButtons(); };
     m_account->onAccepted = [this] { primaryClicked(); };
@@ -153,17 +156,20 @@ void InstallerWindow::retranslate()
 
     std::vector<std::unique_ptr<View>> previous;
     const DiskPage* disk = m_disk;
+    const InstallModePage* modePage = m_modePage;
     const PartitionPage* partition = m_partition;
     const AccountPage* account = m_account;
     const TimeZonePage* timeZone = m_timeZone;
     const ProgressPage* progress = m_progress;
-    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_partition, m_account, m_timeZone, m_summary,
-                                                    m_progress, m_result})
+    for (View* page : std::initializer_list<View*> {m_welcome, m_disk, m_modePage, m_partition, m_account, m_timeZone,
+                                                    m_summary, m_progress, m_result})
         previous.push_back(m_root->pages->takeChild(page));
     buildPages();
 
     m_disk->takeStateFrom(*disk);
-    if (const DiskInfo* chosen = m_disk->selectedDisk(); chosen && m_manual)
+    m_modePage->takeStateFrom(*modePage);
+    if (const DiskInfo* chosen = m_disk->selectedDisk();
+        chosen && m_modePage->selectedMode() == InstallMode::Manual)
         m_partition->setLoading(chosen->model.empty() ? chosen->path : chosen->model);
     m_partition->takeStateFrom(*partition);
     m_account->takeStateFrom(*account);
@@ -208,6 +214,8 @@ Page* InstallerWindow::page(Step step) const
         return m_welcome;
     case Step::Disk:
         return m_disk;
+    case Step::Mode:
+        return m_modePage;
     case Step::Partition:
         return m_partition;
     case Step::Account:
@@ -274,6 +282,8 @@ void InstallerWindow::go(Step step)
 
     if (step == Step::Disk)
         loadDisks();
+    if (step == Step::Mode)
+        loadModeLayout();
     if (step == Step::Partition)
         loadLayout();
     if (step == Step::TimeZone)
@@ -303,11 +313,10 @@ void InstallerWindow::updateButtons()
         other->setText(tr("Try Cutefish"));
         break;
     case Step::Disk:
-        other->setVisible(true);
-        // TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
-        other->setText(tr("Partition Manually"));
-        other->setEnabled(m_disk->selectedDisk());
         primary->setEnabled(m_disk->selectedDisk());
+        break;
+    case Step::Mode:
+        primary->setEnabled(m_modePage->isComplete());
         break;
     case Step::Partition:
         primary->setEnabled(m_partition->isComplete());
@@ -319,7 +328,8 @@ void InstallerWindow::updateButtons()
         primary->setEnabled(m_timeZone->selectedZone());
         break;
     case Step::Summary:
-        primary->setText(m_manual ? tr("Install") : tr("Erase Disk and Install"));
+        primary->setText(m_modePage->selectedMode() == InstallMode::EraseDisk ? tr("Erase Disk and Install")
+                                                                              : tr("Install"));
         primary->setDestructive(m_summary->erases());
         break;
     case Step::Progress:
@@ -349,8 +359,10 @@ void InstallerWindow::primaryClicked()
         go(Step::Disk);
         break;
     case Step::Disk:
-        m_manual = false;
-        go(Step::Account);
+        go(Step::Mode);
+        break;
+    case Step::Mode:
+        go(m_modePage->selectedMode() == InstallMode::Manual ? Step::Partition : Step::Account);
         break;
     case Step::Partition:
         go(Step::Account);
@@ -389,11 +401,14 @@ void InstallerWindow::backClicked()
     case Step::Disk:
         go(Step::Welcome);
         break;
-    case Step::Partition:
+    case Step::Mode:
         go(Step::Disk);
         break;
+    case Step::Partition:
+        go(Step::Mode);
+        break;
     case Step::Account:
-        go(m_manual ? Step::Partition : Step::Disk);
+        go(m_modePage->selectedMode() == InstallMode::Manual ? Step::Partition : Step::Mode);
         break;
     case Step::TimeZone:
         go(Step::Account);
@@ -410,12 +425,6 @@ void InstallerWindow::otherClicked()
     case Step::Welcome:
     case Step::Result:
         Application::instance()->quit();
-        break;
-    case Step::Disk:
-        if (m_disk->selectedDisk()) {
-            m_manual = true;
-            go(Step::Partition);
-        }
         break;
     default:
         break;
@@ -441,15 +450,53 @@ void InstallerWindow::fillSummary()
 {
     installer::Options options;
     m_account->fill(options);
-    m_summary->setSummary(options, *m_disk->selectedDisk(), *m_timeZone->selectedZone(),
-                          m_manual ? &m_partition->plan() : nullptr);
+    const InstallMode mode = m_modePage->selectedMode();
+    const installer::PartitionPlan* plan = mode == InstallMode::Manual ? &m_partition->plan()
+            : mode == InstallMode::FreeSpace                           ? m_modePage->selectedPlan()
+                                                                       : nullptr;
+    const uint64_t freeSpace = mode == InstallMode::FreeSpace ? m_modePage->selectedFreeSpaceSize() : 0;
+    m_summary->setSummary(options, *m_disk->selectedDisk(), *m_timeZone->selectedZone(), plan, mode, freeSpace);
+}
+
+void InstallerWindow::loadModeLayout()
+{
+    const DiskInfo* disk = m_disk->selectedDisk();
+    if (!disk)
+        return;
+    const std::string requestedDisk = disk->path;
+    const uint64_t generation = ++m_modeLayoutGeneration;
+    // Read again each time: the disk may have changed since.
+    m_modePage->setLoading(disk->model.empty() ? disk->path : disk->model);
+    updateButtons();
+    m_backend.loadLayout(requestedDisk, [this, requestedDisk, generation](installer::DiskLayout layout,
+                                                                          std::vector<std::string> fileSystems,
+                                                                          std::string error) {
+        if (generation != m_modeLayoutGeneration || m_step != Step::Mode)
+            return;
+        const DiskInfo* current = m_disk->selectedDisk();
+        if (!current || current->path != requestedDisk)
+            return;
+        if (!error.empty())
+            m_modePage->setError(error);
+        else
+            m_modePage->setLayout(std::move(layout), std::move(fileSystems));
+        updateButtons();
+    });
 }
 
 void InstallerWindow::loadLayout()
 {
     const DiskInfo* disk = m_disk->selectedDisk();
-    // Read again each time: the disk may have changed since.
-    m_partition->setLoading(disk->model.empty() ? disk->path : disk->model);
+    if (!disk)
+        return;
+    const std::string name = disk->model.empty() ? disk->path : disk->model;
+    if (m_modePage->hasLayout() && m_modePage->diskLayout().disk == disk->path) {
+        m_partition->setLoading(name);
+        m_partition->setLayout(m_modePage->diskLayout(), m_modePage->fileSystems());
+        updateButtons();
+        return;
+    }
+    m_partition->setLoading(name);
     updateButtons();
     m_backend.loadLayout(disk->path, [this](installer::DiskLayout layout, std::vector<std::string> fileSystems,
                                             std::string error) {
@@ -465,8 +512,17 @@ void InstallerWindow::install()
 {
     installer::Options options;
     options.disk = m_disk->selectedDisk()->path;
-    if (m_manual)
+    const InstallMode mode = m_modePage->selectedMode();
+    if (mode == InstallMode::Manual) {
         options.partitioning = m_partition->plan().toMap();
+    } else if (mode == InstallMode::FreeSpace) {
+        const installer::PartitionPlan* plan = m_modePage->selectedPlan();
+        if (!plan) {
+            finished(false, tr("No unallocated space is selected for installation."));
+            return;
+        }
+        options.partitioning = plan->toMap();
+    }
     m_account->fill(options);
     options.timeZone = m_timeZone->selectedZone()->id;
     options.language = m_language->selectedLanguage().locale;

@@ -6,6 +6,7 @@
 #include "backend.h"
 #include "components.h"
 #include "languages.h"
+#include "modepage.h"
 #include "timezones.h"
 
 #include "common/installer.h"
@@ -194,9 +195,10 @@ class SummaryPage : public Page
 public:
     SummaryPage();
 
-    // With a plan, the partitions chosen by hand; without, the disk erased.
+    // With a plan, the partitions chosen in free space or by hand; without, the disk erased.
     void setSummary(const installer::Options& options, const DiskInfo& disk, const TimeZone& zone,
-                    const installer::PartitionPlan* plan);
+                    const installer::PartitionPlan* plan, std::optional<InstallMode> mode = std::nullopt,
+                    uint64_t freeSpaceBytes = 0);
     // Installing erases data on the disk.
     bool erases() const { return m_erases; }
 

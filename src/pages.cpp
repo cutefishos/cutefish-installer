@@ -66,21 +66,6 @@ static constexpr double kBadgeGlyph = 32;
 // Over and under the error's text; kCardPadding beside it.
 static constexpr double kErrorPadding = 16;
 
-// A card's list of rows to choose from, as tall as each row.
-static ListView* addChoiceList(Card* card, double rowHeight)
-{
-    card->setClipsChildren(true);
-    card->setChildClipRadius(kCardRadius);
-    ListView* list = card->addChild<ListView>();
-    list->setCornerRadius(kCardRadius);
-    list->setRowHeight(rowHeight);
-    list->createItem = [card] {
-        auto row = std::make_unique<ChoiceRow>();
-        row->setCard(card);
-        return row;
-    };
-    return list;
-}
 
 // A name the live image's system accounts take, which the installed system
 // has too.
@@ -308,7 +293,7 @@ DiskPage::DiskPage()
 {
     setThemeIcon("drive-harddisk");
     setTitle(tr("Choose a Disk"));
-    setSubtitle(tr("Cutefish uses the whole disk. Everything on it will be erased."));
+    setSubtitle(tr("Choose the disk to install Cutefish on."));
     m_row = content()->addChild<View>();
     m_card = content()->addChild<Card>();
     m_list = addChoiceList(m_card, ChoiceRow::kTallHeight);
@@ -892,13 +877,22 @@ SummaryPage::SummaryPage()
 }
 
 void SummaryPage::setSummary(const installer::Options& options, const DiskInfo& disk, const TimeZone& zone,
-                             const installer::PartitionPlan* plan)
+                             const installer::PartitionPlan* plan, std::optional<InstallMode> mode,
+                             uint64_t freeSpaceBytes)
 {
     const std::string name = diskName(disk);
+    const InstallMode effectiveMode = mode.value_or(plan ? InstallMode::Manual : InstallMode::EraseDisk);
     m_disk->setPicture(std::make_unique<ThemeIcon>(diskIcon(disk), SummaryItem::kPictureSize));
-    // TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
-    m_disk->setText(name, plan ? format(tr("Partitioned manually, {disk}"), {{"disk", formatSize(disk.size)}})
-                               : formatSize(disk.size));
+    std::string diskDetail = formatSize(disk.size);
+    if (effectiveMode == InstallMode::FreeSpace) {
+        // TRANSLATORS: Under a disk's name; {free} and {disk} are sizes such as "50.0 GB".
+        diskDetail = format(tr("In free space ({free}), {disk}"),
+                            {{"free", formatSize(freeSpaceBytes)}, {"disk", formatSize(disk.size)}});
+    } else if (effectiveMode == InstallMode::Manual) {
+        // TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+        diskDetail = format(tr("Partitioned manually, {disk}"), {{"disk", formatSize(disk.size)}});
+    }
+    m_disk->setText(name, std::move(diskDetail));
     if (options.picture.empty())
         m_account->setPicture(std::make_unique<ThemeIcon>("preferences-desktop-user", SummaryItem::kPictureSize));
     else

@@ -1,0 +1,498 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-installer\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-12-24 18:51+0800\n"
+"PO-Revision-Date: 2026-12-31 12:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: common/partitioning.cpp
+msgid "The disk has no partition table. Create one first."
+msgstr "אין בדיסק טבלת מחיצות. יש ליצור טבלה תחילה."
+
+#: common/partitioning.cpp
+msgid "A disk with an MBR partition table holds at most four partitions."
+msgstr "בדיסק עם טבלת מחיצות MBR אפשר להגדיר לכל היותר ארבע מחיצות."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{mount}” is not a mount point the system can use."
+msgstr "המערכת אינה יכולה להשתמש ב״{mount}״ כנקודת עגינה."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Two partitions are given “{mount}”."
+msgstr "שתי מחיצות הוגדרו עם נקודת העגינה ״{mount}״."
+
+#: common/partitioning.cpp
+msgid "Only a disk with a GPT partition table needs a BIOS boot partition."
+msgstr "רק בדיסק עם טבלת מחיצות GPT דרושה מחיצת אתחול BIOS."
+
+#: common/partitioning.cpp
+msgid "Only a new partition, or one made for it, can be the BIOS boot partition."
+msgstr "רק מחיצה חדשה או מחיצה שנועדה לכך יכולה לשמש לאתחול BIOS."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” must be formatted."
+msgstr "יש לפרמט את המחיצה של ״{mount}״."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "“{type}” cannot be used for “{mount}”."
+msgstr "לא ניתן להשתמש ב״{type}״ עבור ״{mount}״."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds no file system; format it to use it there."
+msgstr "אין מערכת קבצים במחיצה של ״{mount}״. כדי להשתמש בה יש לפרמט אותה."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” holds “{type}”; format it to use it there."
+msgstr "המחיצה של ״{mount}״ מכילה ״{type}״. כדי להשתמש בה יש לפרמט אותה."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose a partition for the system: give one the mount point “{mount}”."
+msgstr "יש לבחור מחיצה למערכת ולהגדיר לה את נקודת העגינה ״{mount}״."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "The partition for “{mount}” needs at least {size} GB."
+msgstr "למחיצה של ״{mount}״ דרושים לפחות {size} ג״ב."
+
+#: common/partitioning.cpp
+#, python-brace-format
+msgid "Choose an EFI system partition: give one the mount point “{mount}”."
+msgstr "יש לבחור מחיצת מערכת EFI ולהגדיר לה את נקודת העגינה ״{mount}״."
+
+#: common/partitioning.cpp
+msgid "The EFI system partition needs at least 32 MB."
+msgstr "למחיצת מערכת EFI דרושים לפחות 32 מ״ב."
+
+#: common/partitioning.cpp
+msgid "Add a 1 MB partition used as BIOS boot, for the boot loader."
+msgstr "עבור מנהל האתחול יש להוסיף מחיצה בגודל 1 מ״ב לשימוש כאתחול BIOS."
+
+#: src/backend.cpp
+msgid "The installer service stopped unexpectedly."
+msgstr "שירות ההתקנה נעצר במפתיע."
+
+#: src/backend.cpp
+msgid "The system bus cannot be reached."
+msgstr "לא ניתן להתחבר לאפיק המערכת."
+
+#: src/backend.cpp
+msgid "The disks cannot be listed."
+msgstr "לא ניתן לקבל את רשימת הדיסקים."
+
+#: src/backend.cpp
+msgid "The file systems cannot be listed."
+msgstr "לא ניתן לקבל את רשימת מערכות הקבצים."
+
+#: src/backend.cpp
+msgid "The partitions cannot be read."
+msgstr "לא ניתן לקרוא את המחיצות."
+
+#. TRANSLATORS: In an empty field that must be filled in.
+#: src/components.cpp
+msgid "Required"
+msgstr "חובה"
+
+#: src/encryptionpage.cpp
+msgid "Disk Encryption"
+msgstr "הצפנת דיסק"
+
+#: src/encryptionpage.cpp
+msgid "Keeps your files private if the computer is lost or stolen."
+msgstr "הצפנה שומרת על פרטיות הקבצים במקרה של אובדן או גנבה של המחשב."
+
+#. TRANSLATORS: Beside a switch.
+#: src/encryptionpage.cpp
+msgid "Encrypt the disk"
+msgstr "הצפנת הדיסק"
+
+#. TRANSLATORS: The password that unlocks the encrypted disk, not the account's.
+#: src/encryptionpage.cpp
+msgid "Disk password"
+msgstr "סיסמת הדיסק"
+
+#. TRANSLATORS: In the empty field where the password is typed a second time.
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "Verify"
+msgstr "אימות"
+
+#: src/encryptionpage.cpp
+msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
+msgstr "ניתן להשתמש רק באותיות לטיניות, בספרות ובסימנים נפוצים. לא ניתן להקליד תווים אחרים בעת הפעלת המחשב."
+
+#: src/encryptionpage.cpp
+#, python-brace-format
+msgid "The password needs at least {count} characters."
+msgstr "הסיסמה צריכה להכיל לפחות {count} תווים."
+
+#: src/encryptionpage.cpp src/pages.cpp
+msgid "The passwords do not match."
+msgstr "הסיסמאות אינן זהות."
+
+#: src/encryptionpage.cpp
+msgid "You type this password each time the computer starts. If you forget it, your files cannot be recovered."
+msgstr "יש להזין סיסמה זו בכל הפעלה של המחשב. אם הסיסמה תישכח, לא ניתן יהיה לשחזר את הקבצים."
+
+#: src/installerwindow.cpp data/cutefish-installer.desktop
+#: data/cutefish-installer-autostart.desktop
+msgid "Install Cutefish"
+msgstr "התקנת Cutefish"
+
+#: src/installerwindow.cpp
+msgid "Continue"
+msgstr "המשך"
+
+#: src/installerwindow.cpp
+msgid "Back"
+msgstr "חזרה"
+
+#: src/installerwindow.cpp
+msgid "Try Cutefish"
+msgstr "התנסות ב־Cutefish"
+
+#. TRANSLATORS: A button: choose the partitions by hand instead of erasing the disk.
+#: src/installerwindow.cpp
+msgid "Partition Manually"
+msgstr "חלוקה ידנית למחיצות"
+
+#: src/installerwindow.cpp
+msgid "Install"
+msgstr "התקנה"
+
+#: src/installerwindow.cpp
+msgid "Erase Disk and Install"
+msgstr "מחיקת הדיסק והתקנה"
+
+#. TRANSLATORS: After a successful installation: go on using the live system instead of restarting.
+#: src/installerwindow.cpp
+msgid "Keep Trying"
+msgstr "המשך ההתנסות"
+
+#: src/installerwindow.cpp
+msgid "Close"
+msgstr "סגירה"
+
+#: src/installerwindow.cpp
+msgid "Restart Now"
+msgstr "הפעלה מחדש עכשיו"
+
+#: src/installerwindow.cpp
+msgid "Try Again"
+msgstr "ניסיון נוסף"
+
+#: src/pages.cpp
+msgid "Choose Your Language"
+msgstr "בחירת שפה"
+
+#: src/pages.cpp
+msgid "The installer and the installed system use this language."
+msgstr "המתקין והמערכת המותקנת ישתמשו בשפה זו."
+
+#: src/pages.cpp
+msgid "Welcome to Cutefish"
+msgstr "ברוכים הבאים אל Cutefish"
+
+#: src/pages.cpp
+msgid "Try Cutefish without changing your computer, or install it now."
+msgstr "אפשר להתנסות ב־Cutefish בלי לשנות דבר במחשב, או להתקין אותה עכשיו."
+
+#: src/pages.cpp
+msgid "Choose a Disk"
+msgstr "בחירת דיסק"
+
+#: src/pages.cpp
+msgid "Cutefish uses the whole disk. Everything on it will be erased."
+msgstr "‏Cutefish תשתמש בדיסק כולו. כל התוכן שבו יימחק."
+
+#. TRANSLATORS: Beside a disk; {size} is a size such as "12.0 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Too small, needs {size}"
+msgstr "אין די מקום, דרושים {size}"
+
+#: src/pages.cpp
+msgid "No disk was found to install on."
+msgstr "לא נמצא דיסק להתקנה."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "The disks cannot be listed: {error}"
+msgstr "לא ניתן לקבל את רשימת הדיסקים. {error}"
+
+#: src/pages.cpp
+msgid "Create Your Account"
+msgstr "יצירת חשבון"
+
+#: src/pages.cpp
+msgid "This account can change settings and install software."
+msgstr "חשבון זה מאפשר לשנות הגדרות ולהתקין תוכנות."
+
+#: src/pages.cpp
+msgid "Full name"
+msgstr "שם מלא"
+
+#: src/pages.cpp
+msgid "User name"
+msgstr "שם משתמש"
+
+#: src/pages.cpp
+msgid "Computer name"
+msgstr "שם המחשב"
+
+#: src/pages.cpp
+msgid "Password"
+msgstr "סיסמה"
+
+#: src/pages.cpp
+msgid "A user name starts with a lower-case letter and uses only a–z, 0–9, “-” and “_”."
+msgstr "שם משתמש מתחיל באות לטינית קטנה ומכיל רק אותיות a–z, ספרות 0–9, מקף וקו תחתון."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "“{name}” is taken by the system. Choose another user name."
+msgstr "השם ״{name}״ שמור למערכת. יש לבחור שם משתמש אחר."
+
+#: src/pages.cpp
+msgid "A computer name uses only letters, digits and hyphens, and does not start or end with a hyphen."
+msgstr "שם המחשב מכיל רק אותיות, ספרות ומקפים. אין להתחיל או לסיים במקף."
+
+#: src/pages.cpp
+msgid "Choose Your Time Zone"
+msgstr "בחירת אזור זמן"
+
+#: src/pages.cpp
+msgid "The clock follows the time zone. You can change it later in Settings."
+msgstr "השעון מותאם לאזור הזמן. אפשר לשנות אותו בהמשך בהגדרות."
+
+#: src/pages.cpp
+msgid "Search for a city or country"
+msgstr "חיפוש עיר או מדינה"
+
+#. TRANSLATORS: Where the cities found would be listed, when the search finds none.
+#: src/pages.cpp
+msgid "No Results"
+msgstr "אין תוצאות"
+
+#: src/pages.cpp
+msgid "Ready to Install"
+msgstr "הכול מוכן להתקנה"
+
+#: src/pages.cpp
+msgid "Check your choices. Go back to change any of them."
+msgstr "יש לבדוק את הבחירות. אפשר לחזור כדי לשנות אותן."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Partitioned manually, {disk}"
+msgstr "חלוקה ידנית למחיצות, {disk}"
+
+#. TRANSLATORS: Under a disk's name; {disk} is its size, such as "512.1 GB".
+#: src/pages.cpp
+#, python-brace-format
+msgid "Encrypted, {disk}"
+msgstr "מוצפן, {disk}"
+
+#: src/pages.cpp
+msgid "No existing partition is erased."
+msgstr "אף מחיצה קיימת לא תימחק."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {disk} will be erased. This cannot be undone."
+msgstr "כל התוכן של {disk} יימחק. לא ניתן לבטל פעולה זו."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted. This cannot be undone."
+msgstr "כל המחיצות בדיסק {disk} יימחקו. לא ניתן לבטל פעולה זו."
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Everything on {partitions} will be erased. This cannot be undone."
+msgstr "כל התוכן של {partitions} יימחק. לא ניתן לבטל פעולה זו."
+
+#: src/pages.cpp
+msgid "Installing Cutefish"
+msgstr "התקנת Cutefish מתבצעת"
+
+#: src/pages.cpp
+msgid "Keep the computer on until the installation is complete."
+msgstr "יש להשאיר את המחשב דולק עד לסיום ההתקנה."
+
+#: src/pages.cpp
+msgid "Preparing the disk…"
+msgstr "הכנת הדיסק…"
+
+#: src/pages.cpp
+msgid "Copying the system…"
+msgstr "העתקת המערכת…"
+
+#: src/pages.cpp
+msgid "Setting up your account and settings…"
+msgstr "הגדרת החשבון וההעדפות…"
+
+#: src/pages.cpp
+msgid "Installing the boot loader…"
+msgstr "התקנת מנהל האתחול…"
+
+#: src/pages.cpp
+msgid "Finishing…"
+msgstr "סיום ההתקנה…"
+
+#: src/pages.cpp
+msgid "Cutefish Is Installed"
+msgstr "התקנת Cutefish הושלמה"
+
+#: src/pages.cpp
+msgid "Restart the computer and remove the installation medium to start using Cutefish."
+msgstr "כדי להתחיל להשתמש ב־Cutefish יש להפעיל את המחשב מחדש ולהסיר את אמצעי ההתקנה."
+
+#: src/pages.cpp
+msgid "The Installation Failed"
+msgstr "ההתקנה נכשלה"
+
+#: src/pages.cpp
+#, python-brace-format
+msgid "Cutefish could not be installed. The details are in {path}."
+msgstr "לא ניתן להתקין את Cutefish. הפרטים נמצאים ב־{path}."
+
+#. TRANSLATORS: What a partition is used for: nothing.
+#: src/partitionpage.cpp
+msgid "Not used"
+msgstr "ללא שימוש"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (system)"
+msgstr "{mount} (מערכת)"
+
+#. TRANSLATORS: What a partition is used for; {mount} is "/boot/efi".
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "{mount} (EFI system)"
+msgstr "{mount} (מערכת EFI)"
+
+#. TRANSLATORS: What a partition is used for: swap space.
+#: src/partitionpage.cpp
+msgid "Swap"
+msgstr "שטח החלפה"
+
+#. TRANSLATORS: What a partition is used for: the boot loader on a computer without UEFI.
+#: src/partitionpage.cpp
+msgid "BIOS boot"
+msgstr "אתחול BIOS"
+
+#. TRANSLATORS: Marks a partition that exists and will be formatted.
+#: src/partitionpage.cpp
+msgid "Format"
+msgstr "פרמוט"
+
+#: src/partitionpage.cpp
+msgid "Free space"
+msgstr "שטח פנוי"
+
+#: src/partitionpage.cpp
+msgid "New partition"
+msgstr "מחיצה חדשה"
+
+#: src/partitionpage.cpp
+msgid "Size"
+msgstr "גודל"
+
+#: src/partitionpage.cpp
+msgid "Use as"
+msgstr "שימוש בתור"
+
+#: src/partitionpage.cpp
+msgid "File system"
+msgstr "מערכת קבצים"
+
+#: src/partitionpage.cpp
+msgid "Format this partition"
+msgstr "פרמוט מחיצה זו"
+
+#: src/partitionpage.cpp
+msgid "Cancel"
+msgstr "ביטול"
+
+#: src/partitionpage.cpp
+msgid "Add"
+msgstr "הוספה"
+
+#: src/partitionpage.cpp
+msgid "Save"
+msgstr "שמירה"
+
+#: src/partitionpage.cpp
+msgid "Partition the Disk"
+msgstr "חלוקת הדיסק למחיצות"
+
+#: src/partitionpage.cpp
+msgid "New Partition Table"
+msgstr "טבלת מחיצות חדשה"
+
+#: src/partitionpage.cpp
+msgid "Add…"
+msgstr "הוספה…"
+
+#: src/partitionpage.cpp
+msgid "Edit…"
+msgstr "עריכה…"
+
+#: src/partitionpage.cpp
+msgid "Delete"
+msgstr "מחיקה"
+
+#. TRANSLATORS: "Partition" is the header of the column of partition names.
+#: src/partitionpage.cpp
+msgid "Partition"
+msgstr "מחיצה"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Nothing changes on {disk} until you install."
+msgstr "לא יתבצעו שינויים בדיסק {disk} עד להתקנה."
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "The partitions cannot be read: {error}"
+msgstr "לא ניתן לקרוא את המחיצות. {error}"
+
+#: src/partitionpage.cpp
+msgid "Create a new partition table?"
+msgstr "ליצור טבלת מחיצות חדשה?"
+
+#: src/partitionpage.cpp
+#, python-brace-format
+msgid "Every partition on {disk} will be deleted when Cutefish is installed."
+msgstr "כל המחיצות בדיסק {disk} יימחקו עם התקנת Cutefish."
+
+#: src/partitionpage.cpp
+msgid "Add Partition"
+msgstr "הוספת מחיצה"
+
+#: src/partitionpage.cpp
+msgid "New Partition"
+msgstr "מחיצה חדשה"
+
+#: data/cutefish-installer.desktop
+msgid "Install Cutefish on this computer"
+msgstr "התקנת Cutefish במחשב הזה"
+
+#: data/cutefish-installer.desktop
+msgid "Installer;Install;Setup;Disk;"
+msgstr "מתקין;התקנה;הגדרה;דיסק;"

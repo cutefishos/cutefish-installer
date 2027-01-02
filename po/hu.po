@@ -131,7 +131,7 @@ msgstr "Megerősítés"
 
 #: src/encryptionpage.cpp
 msgid "Use only the letters A–Z, digits and common symbols: other characters cannot be typed when the computer starts."
-msgstr "Csak az A–Z betűket, számjegyeket és gyakori szimbólumokat használjon: más karakterek nem írhatók be a számítógép indulásakor."
+msgstr "Csak A–Z betűket, számjegyeket és gyakori szimbólumokat használjon: más karakterek nem írhatók be a számítógép indulásakor."
 
 #: src/encryptionpage.cpp
 #, python-brace-format
